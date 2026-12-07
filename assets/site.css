@@ -183,6 +183,8 @@ small { font-size: .8125rem; }
 }
 .note h3 { margin: 0 0 6px !important; font-size: 1rem; }
 .note-eval { border-left-color: var(--gold); }
+.note-eval .grades { margin: 0 0 1em; }
+.note-eval .bullets { margin-bottom: 0; }
 
 /* 線引き */
 .line-box {
