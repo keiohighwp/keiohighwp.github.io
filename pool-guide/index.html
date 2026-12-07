@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0F2A5C">
+  <title>合同練習 会場利用ガイド｜慶應義塾日吉協生館プール</title>
+  <meta name="description" content="慶應義塾日吉協生館プールでの合同練習（練習試合形式・非公式）の会場利用ガイド。当日の流れ、施設利用ルール、緊急時の対応。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body class="theme-doc pg">
+
+<!-- ======================================================================
+     合同練習 会場利用ガイド（運営マニュアルの確定版をWebにしたもの）
+     ・日付ごとに変わること（利用日・時間・更衣室・現場責任者・参加校）と
+       最終更新日・AEDの場所は data.json だけを直す
+     ・ルールの文を変えたら、data.json の「最終更新日」も変える
+     ・連絡先は施設の番号だけ載せる（2026-12-08 決定）。
+       利用責任者の携帯・メールは載せず、案内メールの署名で伝える
+     ・canon.js / app.js は読み込まない（部のサイトとは独立したページ）
+     ====================================================================== -->
+
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <p class="doc-club">主催　慶應義塾高等学校水泳部（水球部門）</p>
+    <h1 class="doc-title">合同練習<br>会場利用ガイド</h1>
+    <p class="doc-lead">慶應義塾日吉協生館プール<br>練習試合形式・非公式／入場料・参加費なし</p>
+    <p class="doc-meta">最終更新 <span data-updated></span></p>
+  </div>
+</header>
+<div class="lane-rope" aria-hidden="true"></div>
+
+<nav class="pg-jump" aria-label="ページ内の項目">
+  <ul>
+    <li><a href="#days-sec">利用日</a></li>
+    <li><a href="#flow">当日の流れ</a></li>
+    <li><a href="#rules">ルール</a></li>
+    <li><a href="#emergency" class="is-sos">緊急時</a></li>
+    <li><a href="#about">概要</a></li>
+  </ul>
+</nav>
+
+<main class="doc-main panel">
+
+  <!-- ========== 最重要3つ ========== -->
+  <section id="must" aria-labelledby="h-must">
+    <h2 id="h-must">必ず守ってほしい3つ</h2>
+    <ol class="must3">
+      <li class="must-top">
+        <strong>着替えは指定の更衣室のみ</strong>
+        <span>観客席・通路・プールサイドでの着替えは禁止です。</span>
+      </li>
+      <li>
+        <strong>引率責任者は退館まで在館</strong>
+        <span>各校の教員または指導者1名以上。自校の選手・保護者の行動に責任を持ちます。</span>
+      </li>
+      <li>
+        <strong>SNS公開不可・三脚不可</strong>
+        <span>私的な撮影は可。報道・営利目的は主催者の承認が必要です。</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ========== 利用日（data.json から） ========== -->
+  <section id="days-sec" aria-labelledby="h-days">
+    <h2 id="h-days">利用日</h2>
+    <div id="days" class="days" aria-live="polite">
+      <p class="days-empty">読み込み中…</p>
+      <noscript><p class="days-empty">日程は案内メールをご覧ください。</p></noscript>
+    </div>
+  </section>
+
+  <!-- ========== 当日の流れ ========== -->
+  <section id="flow" aria-labelledby="h-flow">
+    <h2 id="h-flow">当日の流れ</h2>
+    <ol class="steps pg-steps">
+      <li>
+        <h3>解錠<span class="tag">施設</span></h3>
+        <p>申請書の解錠箇所を、防災センター・運営サービスが申請時刻に解錠。</p>
+      </li>
+      <li>
+        <h3>受付<span class="tag">現場責任者</span><span class="tag">引率責任者</span></h3>
+        <p>現場責任者が体育施設入口で、各校の引率責任者と人数を確認。</p>
+      </li>
+      <li>
+        <h3>更衣<span class="tag">選手</span></h3>
+        <p>選手は申請した更衣室で着替え、貴重品はチームでまとめて管理。</p>
+      </li>
+      <li>
+        <h3>練習・試合<span class="tag">全員</span></h3>
+        <p>プールサイドは選手・審判・引率者のみ。保護者は観客席へ。</p>
+      </li>
+      <li>
+        <h3>更衣・退出<span class="tag">全員</span></h3>
+        <p>最終試合後30分以内に、全員が着替えを終えて退出。</p>
+      </li>
+      <li>
+        <h3>原状回復<span class="tag">現場責任者</span></h3>
+        <p>現場責任者が更衣室・観客席・プールサイドを巡回し、忘れ物とゴミを確認。</p>
+      </li>
+      <li>
+        <h3>退館<span class="tag">現場責任者</span></h3>
+        <p>全員の退館を確認し、施錠の要否を防災センターに連絡。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ========== 施設利用ルール ========== -->
+  <section id="rules" aria-labelledby="h-rules">
+    <h2 id="h-rules">施設利用ルール</h2>
+    <dl class="pg-rules">
+      <div class="rule-top">
+        <dt>着替え<small>最重要</small></dt>
+        <dd>申請した更衣室に限る。観客席・通路・プールサイドでの着替えは禁止。</dd>
+      </div>
+      <div>
+        <dt>更衣室</dt>
+        <dd>他校は申請した更衣室を使う（大学・高校の部員用更衣室とは分ける）。</dd>
+      </div>
+      <div>
+        <dt>観客席</dt>
+        <dd>保護者・関係者の観戦と待機に限る。着替えと荷物の広げ置きは禁止。</dd>
+      </div>
+      <div>
+        <dt>動線</dt>
+        <dd>体育施設入口から入館し、申請外の区画には立ち入らない。</dd>
+      </div>
+      <div>
+        <dt>貴重品</dt>
+        <dd>各校でまとめて管理する。紛失・盗難について、主催者・施設は責任を負わない。</dd>
+      </div>
+      <div>
+        <dt>ゴミ</dt>
+        <dd>各校で持ち帰る。</dd>
+      </div>
+      <div>
+        <dt>撮影</dt>
+        <dd>私的な撮影は可。SNSでの公開は不可。報道・営利目的は主催者の承認が必要。三脚は使用不可。</dd>
+      </div>
+      <div>
+        <dt>車両</dt>
+        <dd>原則として公共交通機関で来場する。入構が必要な場合は、事前に別紙で申請する。</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ========== 緊急時 ========== -->
+  <section id="emergency" aria-labelledby="h-emergency">
+    <h2 id="h-emergency">緊急時の対応</h2>
+    <ul class="hotlines">
+      <li class="hot-primary">
+        <span class="hot-label">けが人・急病人</span>
+        <strong>救急車</strong>
+        <span class="hot-num"><a href="tel:119">119</a></span>
+      </li>
+      <li>
+        <span class="hot-label">救急車の誘導の依頼・施設の緊急連絡</span>
+        <strong>協生館防災センター</strong>
+        <span class="hot-num"><a href="tel:0455642452">045-564-2452</a><small>内線37100</small></span>
+      </li>
+    </ul>
+
+    <p>練習・試合中は、審判とは別に、各校の引率責任者がプールサイドで自校の選手を見守る。</p>
+    <h3>けが人・急病人が出たら</h3>
+    <ol class="steps pg-steps">
+      <li><p>プレーを止め、現場責任者に知らせる。</p></li>
+      <li><p>必要なら119番に通報する。<br>AEDの設置場所：<span class="tbc" data-v="aed">【要確認】</span></p></li>
+      <li><p>防災センターに連絡し、救急車の誘導を依頼する。</p></li>
+      <li><p>引率責任者が、本人の学校と保護者に連絡する。</p></li>
+      <li><p>現場責任者が経過を記録し、利用責任者（相澤）が翌日までに体育研究所へ報告する。</p></li>
+    </ol>
+    <div class="note">
+      <p>けがの補償は、各校が加入する保険で対応する。参加申込の時点で各校の加入を確認する。</p>
+    </div>
+  </section>
+
+  <!-- ========== 概要と運営体制 ========== -->
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">概要と運営体制</h2>
+    <h3>概要</h3>
+    <dl class="spec pg-spec">
+      <div><dt>主催</dt><dd>慶應義塾高等学校水泳部（水球部門）</dd></div>
+      <div><dt>位置づけ</dt><dd>合同練習（練習試合形式・非公式）。入場料・参加費はなし</dd></div>
+      <div><dt>会場</dt><dd>慶應義塾日吉協生館プール</dd></div>
+      <div><dt>利用日時</dt><dd>申請書のとおり（利用日ごとに申請）</dd></div>
+      <div><dt>利用人数</dt><dd>1日あたり最大60名（選手・引率者・審判を含む）</dd></div>
+      <div><dt>観戦者</dt><dd>参加校の保護者・関係者のみ。一般向けの告知・集客はしない</dd></div>
+      <div><dt>申請</dt><dd>利用日ごとに、プール利用申込書と協生館解錠申請書を、大学水球部門の主務経由で提出する</dd></div>
+      <div><dt>参加校への案内</dt><dd>利用日の1週間前に、日付ごとの情報とこのページのURLを各校の引率責任者に送る</dd></div>
+    </dl>
+
+    <h3>運営体制と連絡先</h3>
+    <dl class="pg-roles">
+      <div>
+        <dt>利用責任者</dt>
+        <dd>相澤 宏次（慶應義塾高校水泳部 水球部門 監督）<small>連絡先は申込書・案内メールに記載</small></dd>
+      </div>
+      <div>
+        <dt>当日の現場責任者</dt>
+        <dd>慶應高校の指導者（氏名は「利用日」に記載）<small>連絡は利用責任者経由</small></dd>
+      </div>
+      <div>
+        <dt>各校の引率責任者</dt>
+        <dd>各校の教員または指導者1名以上<small>参加申込時に提出</small></dd>
+      </div>
+      <div>
+        <dt>緊急連絡先</dt>
+        <dd>協生館防災センター<small><a href="tel:0455642452">045-564-2452</a>（外線）／内線37100</small></dd>
+      </div>
+      <div>
+        <dt>利用中止の連絡（土日祝）</dt>
+        <dd>警備室<small><a href="tel:0455631115">045-563-1115</a></small></dd>
+      </div>
+    </dl>
+    <p class="pg-after">各校の引率責任者は、自校の選手・保護者の行動に責任を持ち、退館まで会場に残る。</p>
+  </section>
+
+</main>
+
+<footer class="doc-footer pg-footer">
+  <p>主催　慶應義塾高等学校水泳部（水球部門）<br>このページは主催者が作成・管理しています。</p>
+  <p>最新版　<span class="pg-url">https://keiohighwp.github.io/pool-guide/</span><br>最終更新 <span data-updated></span></p>
+  <p class="no-print"><button type="button" class="btn" data-print>印刷・PDFにする</button></p>
+  <p class="no-print"><a href="mail.html">主催者用：案内メールの下書き</a></p>
+</footer>
+
+</body>
+</html>

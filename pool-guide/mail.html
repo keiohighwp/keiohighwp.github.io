@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0F2A5C">
+  <title>案内メールの下書き（主催者用）｜合同練習 会場利用ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+  <script src="mail.js" defer></script>
+</head>
+<body class="theme-doc pg">
+
+<!-- 主催者用。data.json の利用日から、参加校に送る案内メールの文面を作る。
+     宛先と署名は入れない（利用責任者の連絡先はいつもの署名で伝える）。 -->
+
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <p class="doc-club">合同練習 会場利用ガイド・主催者用</p>
+    <h1 class="doc-title">案内メールの下書き</h1>
+    <p class="doc-lead">利用日を選ぶと、参加校に送る文面ができます。送る目安は利用日の1週間前です。</p>
+  </div>
+</header>
+<div class="lane-rope" aria-hidden="true"></div>
+
+<main class="doc-main panel">
+  <section class="mail-form">
+    <label for="pick">利用日</label>
+    <select id="pick" disabled><option>読み込み中…</option></select>
+    <p class="small" id="send-hint"></p>
+    <div id="warn" class="pg-warn" hidden></div>
+
+    <label for="subj">件名</label>
+    <input id="subj" type="text" autocomplete="off">
+    <div class="mail-actions">
+      <button type="button" class="btn btn-sub" data-copy="subj">件名をコピー</button>
+    </div>
+
+    <label for="body">本文</label>
+    <textarea id="body" spellcheck="false"></textarea>
+    <div class="mail-actions">
+      <button type="button" class="btn" data-copy="body">本文をコピー</button>
+      <a id="mailto" class="btn btn-sub" href="#">メールアプリで開く</a>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
+
+    <p class="small" style="margin-top:16px">宛先は空です。参加校の引率責任者を入れてください（BCCがおすすめです）。<br>連絡先は、いつもの署名で伝わります。文面はここで直してからコピーできます（直した分は保存されません）。</p>
+    <p class="small"><a href="./">会場利用ガイドに戻る</a></p>
+  </section>
+</main>
+
+</body>
+</html>
