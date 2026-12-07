@@ -74,7 +74,12 @@
     eval360: function (v) {
       var e = C.eval360;
       var text = e[v] || e.def;
-      return '<div class="note note-eval"><h3>' + em(e.emoji) + '360°評価<small>' + esc(e.freq) + '</small></h3><p>' + esc(text) + '</p></div>';
+      var detail = !e.detail || e.detail.indexOf(v || 'def') >= 0;
+      var timing = detail && (e.timing || []).length ? '<dl class="grades">' + e.timing.map(function (t) {
+        return '<div><dt>' + esc(t.month) + '</dt><dd><strong>' + esc(t.when) + '</strong><br>' + esc(t.body) + '</dd></div>';
+      }).join('') + '</dl>' : '';
+      var rules = detail && (e.rules || []).length ? list(e.rules) : '';
+      return '<div class="note note-eval"><h3>' + em(e.emoji) + '360°評価<small>' + esc(e.freq) + '</small></h3><p>' + esc(text) + '</p>' + timing + rules + '</div>';
     },
 
     roles: function (v, el) {
