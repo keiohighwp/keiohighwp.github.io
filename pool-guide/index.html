@@ -7,7 +7,7 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#0F2A5C">
   <title>合同練習 会場利用ガイド｜慶應義塾日吉協生館プール</title>
-  <meta name="description" content="慶應義塾日吉協生館プールでの合同練習（練習試合形式・非公式）の会場利用ガイド。当日の流れ、施設利用ルール、緊急時の対応。">
+  <meta name="description" content="慶應義塾日吉協生館プールでの合同練習の会場利用ガイド。保護者・関係者の方と、選手・引率者の方それぞれに、来てから帰るまでの流れと決まり。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -18,142 +18,218 @@
 <body class="theme-doc pg">
 
 <!-- ======================================================================
-     合同練習 会場利用ガイド（運営マニュアルの確定版をWebにしたもの）
-     ・日付ごとに変わること（利用日・時間・更衣室・現場責任者・参加校）と
-       最終更新日・AEDの場所は data.json だけを直す
-     ・ルールの文を変えたら、data.json の「最終更新日」も変える
-     ・連絡先は施設の番号だけ載せる（2026-12-08 決定）。
-       利用責任者の携帯・メールは載せず、案内メールの署名で伝える
-     ・canon.js / app.js は読み込まない（部のサイトとは独立したページ）
+     合同練習 会場利用ガイド
+     ※ このファイルは _tools/pool-guide.src.html から作る。直すのは src のほう
+       （python3 _tools/pool-guide-build.py。文の中の縦棒が、改行してよい位置になる）
+     読む人：当日来る保護者・関係者と、選手・引率者。読み手ごとに、来てから帰るまでの順に並べる
+     ・並び：これだけは（全員）→ 会場のつくり → 保護者・関係者の方へ → 選手・引率者の方へ
+             → けが・体調不良のとき（全員）。運営・施設向けの項は載せない（2026-12-08 相澤）
+     ・利用日は載せない。日時・更衣室・現場責任者は、利用日ごとの案内メールで知らせる
+     ・扉の番号は載せない（解錠申請書で便宜上振ったもので、どのマップにも無いため。2026-12-08 相澤）
+     ・連絡先は施設の番号だけ。利用責任者の携帯・メールは載せない（車などの連絡は「案内メールの連絡先」へ）
+     ・文を変えたら「最終更新」（2か所）も変える
      ====================================================================== -->
 
 <header class="doc-header">
   <div class="doc-header-inner">
-    <p class="doc-club">主催　慶應義塾高等学校水泳部（水球部門）</p>
+    <p class="doc-club">慶應義塾高校 水泳部 水球部門</p>
     <h1 class="doc-title">合同練習<br>会場利用ガイド</h1>
-    <p class="doc-lead">慶應義塾日吉協生館プール<br>練習試合形式・非公式／入場料・参加費なし</p>
-    <p class="doc-meta">最終更新 <span data-updated></span></p>
+    <p class="doc-lead">慶應義塾日吉協生館プール</p>
+    <p class="doc-meta">最終更新 2026年12月8日</p>
   </div>
 </header>
 <div class="lane-rope" aria-hidden="true"></div>
 
 <nav class="pg-jump" aria-label="ページ内の項目">
   <ul>
-    <li><a href="#days-sec">利用日</a></li>
-    <li><a href="#flow">当日の流れ</a></li>
-    <li><a href="#rules">ルール</a></li>
-    <li><a href="#emergency" class="is-sos">緊急時</a></li>
-    <li><a href="#about">概要</a></li>
+    <li><a href="#must">これだけは</a></li>
+    <li><a href="#venue">会場</a></li>
+    <li><a href="#family">保護者・関係者</a></li>
+    <li><a href="#team">選手・引率者</a></li>
+    <li><a href="#sos">けがのとき</a></li>
   </ul>
 </nav>
 
 <main class="doc-main panel">
 
-  <!-- ========== 最重要3つ ========== -->
+  <!-- ========== これだけは（全員） ========== -->
   <section id="must" aria-labelledby="h-must">
-    <h2 id="h-must">必ず守ってほしい3つ</h2>
-    <ol class="must3">
-      <li class="must-top">
-        <strong>着替えは指定の更衣室のみ</strong>
-        <span>観客席・通路・プールサイドでの着替えは禁止です。</span>
-      </li>
-      <li>
-        <strong>引率責任者は退館まで在館</strong>
-        <span>各校の教員または指導者1名以上。自校の選手・保護者の行動に責任を持ちます。</span>
-      </li>
-      <li>
-        <strong>SNS公開不可・三脚不可</strong>
-        <span>私的な撮影は可。報道・営利目的は主催者の承認が必要です。</span>
-      </li>
-    </ol>
-  </section>
+    <h2 id="h-must">これだけは<wbr>守ってください</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="pillar-no">1</p>
+        <p class="pillar-head">着替えは<wbr><em>更衣室だけ</em></p>
+        <p class="pillar-body">観客席・中二階・通路・<wbr>プールサイドでは<wbr>着替えないでください</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-no">2</p>
+        <p class="pillar-head">使った場所は<wbr><em>元どおりに</em></p>
+        <p class="pillar-body">ゴミは<wbr>各自・各校で<wbr>持ち帰ってください<br>帰る前に、<wbr>忘れ物とゴミが<wbr>ないか見てください</p>
+      </div>
+    </div>
 
-  <!-- ========== 利用日（data.json から） ========== -->
-  <section id="days-sec" aria-labelledby="h-days">
-    <h2 id="h-days">利用日</h2>
-    <div id="days" class="days" aria-live="polite">
-      <p class="days-empty">読み込み中…</p>
-      <noscript><p class="days-empty">日程は案内メールをご覧ください。</p></noscript>
+    <p class="who-lead">このあとは、<wbr>読む人ごとに<wbr>来てから帰るまでの<wbr>順に書いています</p>
+    <div class="who">
+      <a class="who-card pl-g" href="#family">
+        <span class="who-name">保護者・関係者の方</span>
+        <span class="who-sub">観戦・撮影</span>
+      </a>
+      <a class="who-card pl-p" href="#team">
+        <span class="who-name">選手・引率者の方</span>
+        <span class="who-sub">参加校</span>
+      </a>
     </div>
   </section>
 
-  <!-- ========== 当日の流れ ========== -->
-  <section id="flow" aria-labelledby="h-flow">
-    <h2 id="h-flow">当日の流れ</h2>
-    <ol class="steps pg-steps">
+  <!-- ========== 会場のつくり ========== -->
+  <section id="venue" aria-labelledby="h-venue">
+    <h2 id="h-venue">会場のつくり</h2>
+    <p class="lead-s">観客席（1F）と<wbr>プール（B1）は<wbr>入口が別です<br>図はイメージで、<wbr>大きさは<wbr>実際と違います</p>
+
+    <figure class="pg-fig">
+      <figcaption class="fig-cap"><span class="fig-no">図1</span>会場の全体と、<wbr>それぞれの入り方</figcaption>
+      <div class="fig-scroll"><!-- fig:A --><svg class="iso" viewBox="-125 -364 751 536" role="img" aria-labelledby="fa-t"><title id="fa-t">会場の鳥観図。プールの長い辺に1Fの観客席が向き合い、その下に中二階がある。保護者は1F館内から観客席扉8で観客席へ。撮影する人は観客席の端の階段を下り、踊り場で折り返して階段の下をくぐり中二階へ。選手は体育施設入口1から更衣室を通り、更衣室プール入口4からプールサイドへ。</title><defs><marker id="ah-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah p"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah g"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah c"/></marker><linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient><pattern id="p-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch"/></pattern></defs><g class="shadow" transform="translate(8,10)"><polygon class="sh" points="0.0,6.1 394.9,-221.9 605.5,-100.3 210.6,127.7"/></g><polygon class="hall" points="-52.7,-152.0 263.3,-334.4 309.3,-307.8 -6.6,-125.4"/><polygon class="slab s1" points="0.0,6.1 210.6,127.7 210.6,121.6 0.0,0.0"/><polygon class="slab s2" points="210.6,127.7 605.5,-100.3 605.5,-106.4 210.6,121.6"/><polygon class="slab tp" points="0.0,0.0 394.9,-228.0 605.5,-106.4 210.6,121.6"/><polygon class="rim" points="82.9,7.6 408.1,-180.1 548.9,-98.8 223.8,88.9"/><polygon class="water" points="92.1,7.6 408.1,-174.8 539.7,-98.8 223.8,83.6"/><polyline class="rope1" points="107.3,14.1 419.3,-166.1"/><polyline class="rope2" points="107.3,14.1 419.3,-166.1"/><polyline class="rope1" points="120.4,21.7 432.4,-158.5"/><polyline class="rope2" points="120.4,21.7 432.4,-158.5"/><polyline class="rope1" points="133.6,29.3 445.6,-150.9"/><polyline class="rope2" points="133.6,29.3 445.6,-150.9"/><polyline class="rope1" points="146.8,36.9 458.8,-143.3"/><polyline class="rope2" points="146.8,36.9 458.8,-143.3"/><polyline class="rope1" points="159.9,44.5 471.9,-135.7"/><polyline class="rope2" points="159.9,44.5 471.9,-135.7"/><polyline class="rope1" points="173.1,52.1 485.1,-128.1"/><polyline class="rope2" points="173.1,52.1 485.1,-128.1"/><polyline class="rope1" points="186.3,59.7 498.2,-120.5"/><polyline class="rope2" points="186.3,59.7 498.2,-120.5"/><polyline class="rope1" points="199.4,67.3 511.4,-112.9"/><polyline class="rope2" points="199.4,67.3 511.4,-112.9"/><polyline class="rope1" points="212.6,74.9 524.6,-105.3"/><polyline class="rope2" points="212.6,74.9 524.6,-105.3"/><polyline class="goal" points="158.6,33.8 158.6,27.0 178.4,38.4 178.4,45.2"/><polyline class="net" points="158.6,27.0 152.7,35.7 172.4,47.1 178.4,38.4"/><polyline class="goal" points="453.5,-136.4 453.5,-143.3 473.2,-131.9 473.2,-125.0"/><polyline class="net" points="453.5,-143.3 459.4,-141.4 479.2,-130.0 473.2,-131.9"/><polygon class="lock s1" points="-105.3,38.0 26.3,114.0 26.3,107.2 -105.3,31.2"/><polygon class="lock s2" points="26.3,114.0 105.3,68.4 105.3,61.6 26.3,107.2"/><polygon class="lock tp" points="-105.3,31.2 -26.3,-14.4 105.3,61.6 26.3,107.2"/><polyline class="part" points="-39.5,69.2 39.5,23.6"/><polygon class="door" points="-4.6,96.1 4.6,101.5 4.6,87.0 -4.6,81.7"/><polygon class="door" points="54.0,35.7 63.2,41.0 63.2,26.6 54.0,21.3"/><polygon class="tread s1" points="309.3,-304.8 315.9,-301.0 315.9,-302.5 309.3,-306.3"/><polygon class="tread s2" points="315.9,-301.0 335.7,-312.4 335.7,-313.9 315.9,-302.5"/><polygon class="tread tp" points="309.3,-306.3 329.1,-317.7 335.7,-313.9 315.9,-302.5"/><polygon class="tread s1" points="315.9,-296.4 322.5,-292.6 322.5,-294.1 315.9,-297.9"/><polygon class="tread s2" points="322.5,-292.6 342.3,-304.0 342.3,-305.5 322.5,-294.1"/><polygon class="tread tp" points="315.9,-297.9 335.7,-309.3 342.3,-305.5 322.5,-294.1"/><polygon class="tread s1" points="322.5,-288.0 329.1,-284.2 329.1,-285.8 322.5,-289.6"/><polygon class="tread s2" points="329.1,-284.2 348.8,-295.6 348.8,-297.2 329.1,-285.8"/><polygon class="tread tp" points="322.5,-289.6 342.3,-301.0 348.8,-297.2 329.1,-285.8"/><polygon class="tread s1" points="329.1,-279.7 335.7,-275.9 335.7,-277.4 329.1,-281.2"/><polygon class="tread s2" points="335.7,-275.9 355.4,-287.3 355.4,-288.8 335.7,-277.4"/><polygon class="tread tp" points="329.1,-281.2 348.8,-292.6 355.4,-288.8 335.7,-277.4"/><polygon class="tread s1" points="335.7,-271.3 342.3,-267.5 342.3,-269.0 335.7,-272.8"/><polygon class="tread s2" points="342.3,-267.5 362.0,-278.9 362.0,-280.4 342.3,-269.0"/><polygon class="tread tp" points="335.7,-272.8 355.4,-284.2 362.0,-280.4 342.3,-269.0"/><polygon class="tread s1" points="342.3,-263.0 348.8,-259.2 348.8,-260.7 342.3,-264.5"/><polygon class="tread s2" points="348.8,-259.2 368.6,-270.6 368.6,-272.1 348.8,-260.7"/><polygon class="tread tp" points="342.3,-264.5 362.0,-275.9 368.6,-272.1 348.8,-260.7"/><polygon class="tread s1" points="348.8,-254.6 355.4,-250.8 355.4,-252.3 348.8,-256.1"/><polygon class="tread s2" points="355.4,-250.8 375.2,-262.2 375.2,-263.7 355.4,-252.3"/><polygon class="tread tp" points="348.8,-256.1 368.6,-267.5 375.2,-263.7 355.4,-252.3"/><polygon class="tread s1" points="355.4,-246.2 362.0,-242.4 362.0,-244.0 355.4,-247.8"/><polygon class="tread s2" points="362.0,-242.4 381.7,-253.8 381.7,-255.4 362.0,-244.0"/><polygon class="tread tp" points="355.4,-247.8 375.2,-259.2 381.7,-255.4 362.0,-244.0"/><polygon class="tread s1" points="362.0,-237.9 368.6,-234.1 368.6,-235.6 362.0,-239.4"/><polygon class="tread s2" points="368.6,-234.1 388.3,-245.5 388.3,-247.0 368.6,-235.6"/><polygon class="tread tp" points="362.0,-239.4 381.7,-250.8 388.3,-247.0 368.6,-235.6"/><polygon class="tread s1" points="368.6,-229.5 375.2,-225.7 375.2,-227.2 368.6,-231.0"/><polygon class="tread s2" points="375.2,-225.7 394.9,-237.1 394.9,-238.6 375.2,-227.2"/><polygon class="tread tp" points="368.6,-231.0 388.3,-242.4 394.9,-238.6 375.2,-227.2"/><polyline class="stringer" points="309.3,-303.6 375.2,-224.6"/><polyline class="stringer" points="329.1,-315.0 394.9,-236.0"/><polyline class="rail" points="329.1,-326.0 394.9,-247.0"/><polygon class="land s1" points="377.8,-242.4 394.9,-232.6 394.9,-235.6 377.8,-245.5"/><polygon class="land s2" points="394.9,-232.6 414.7,-244.0 414.7,-247.0 394.9,-235.6"/><polygon class="land tp" points="377.8,-245.5 397.5,-256.9 414.7,-247.0 394.9,-235.6"/><polygon class="land s1" points="375.2,-221.2 401.5,-206.0 401.5,-209.0 375.2,-224.2"/><polygon class="land s2" points="401.5,-206.0 441.0,-228.8 441.0,-231.8 401.5,-209.0"/><polygon class="land tp" points="375.2,-224.2 414.7,-247.0 441.0,-231.8 401.5,-209.0"/><polygon class="mezz s1" points="421.2,-217.4 467.3,-190.8 467.3,-193.8 421.2,-220.4"/><polygon class="mezz s2" points="467.3,-190.8 487.1,-202.2 487.1,-205.2 467.3,-193.8"/><polygon class="mezz tp" points="421.2,-220.4 441.0,-231.8 487.1,-205.2 467.3,-193.8"/><polyline class="rail" points="375.2,-231.8 401.5,-216.6"/><polyline class="post" points="375.2,-224.2 375.2,-231.8"/><polyline class="post" points="388.3,-216.6 388.3,-224.2"/><polyline class="post" points="401.5,-209.0 401.5,-216.6"/><polyline class="rail" points="401.5,-216.6 421.2,-228.0"/><polyline class="post" points="401.5,-209.0 401.5,-216.6"/><polyline class="post" points="421.2,-220.4 421.2,-228.0"/><polyline class="rail" points="421.2,-228.0 467.3,-201.4"/><polyline class="post" points="421.2,-220.4 421.2,-228.0"/><polyline class="post" points="436.6,-211.5 436.6,-219.1"/><polyline class="post" points="451.9,-202.7 451.9,-210.3"/><polyline class="post" points="467.3,-193.8 467.3,-201.4"/><polygon class="tread s1" points="467.3,-190.0 474.8,-185.7 474.8,-187.2 467.3,-191.5"/><polygon class="tread s2" points="474.8,-185.7 494.6,-197.1 494.6,-198.6 474.8,-187.2"/><polygon class="tread tp" points="467.3,-191.5 487.1,-202.9 494.6,-198.6 474.8,-187.2"/><polygon class="tread s1" points="474.8,-181.4 482.4,-177.0 482.4,-178.5 474.8,-182.9"/><polygon class="tread s2" points="482.4,-177.0 502.1,-188.4 502.1,-189.9 482.4,-178.5"/><polygon class="tread tp" points="474.8,-182.9 494.6,-194.3 502.1,-189.9 482.4,-178.5"/><polygon class="tread s1" points="482.4,-172.7 489.9,-168.4 489.9,-169.9 482.4,-174.2"/><polygon class="tread s2" points="489.9,-168.4 509.6,-179.8 509.6,-181.3 489.9,-169.9"/><polygon class="tread tp" points="482.4,-174.2 502.1,-185.6 509.6,-181.3 489.9,-169.9"/><polygon class="tread s1" points="489.9,-164.1 497.4,-159.7 497.4,-161.2 489.9,-165.6"/><polygon class="tread s2" points="497.4,-159.7 517.1,-171.1 517.1,-172.6 497.4,-161.2"/><polygon class="tread tp" points="489.9,-165.6 509.6,-177.0 517.1,-172.6 497.4,-161.2"/><polygon class="tread s1" points="497.4,-155.4 504.9,-151.1 504.9,-152.6 497.4,-156.9"/><polygon class="tread s2" points="504.9,-151.1 524.7,-162.5 524.7,-164.0 504.9,-152.6"/><polygon class="tread tp" points="497.4,-156.9 517.1,-168.3 524.7,-164.0 504.9,-152.6"/><polygon class="tread s1" points="504.9,-146.8 512.4,-142.4 512.4,-143.9 504.9,-148.3"/><polygon class="tread s2" points="512.4,-142.4 532.2,-153.8 532.2,-155.3 512.4,-143.9"/><polygon class="tread tp" points="504.9,-148.3 524.7,-159.7 532.2,-155.3 512.4,-143.9"/><polygon class="tread s1" points="512.4,-138.1 520.0,-133.8 520.0,-135.3 512.4,-139.6"/><polygon class="tread s2" points="520.0,-133.8 539.7,-145.2 539.7,-146.7 520.0,-135.3"/><polygon class="tread tp" points="512.4,-139.6 532.2,-151.0 539.7,-146.7 520.0,-135.3"/><polyline class="stringer" points="467.3,-188.9 520.0,-132.6"/><polyline class="stringer" points="487.1,-200.3 539.7,-144.0"/><polyline class="rail" points="467.3,-199.9 520.0,-143.6"/><polygon class="wall" points="26.3,-7.6 381.7,-212.8 381.7,-240.2 26.3,-35.0"/><polygon class="door" points="144.8,-212.8 158.0,-220.4 158.0,-234.8 144.8,-227.2"/><polygon class="stand s1" points="-6.6,-99.6 6.6,-92.0 6.6,-117.8 -6.6,-125.4"/><polygon class="stand s2" points="6.6,-92.0 322.5,-274.4 322.5,-300.2 6.6,-117.8"/><polygon class="stand tp" points="-6.6,-125.4 309.3,-307.8 322.5,-300.2 6.6,-117.8"/><polygon class="stand s1" points="6.6,-92.0 19.7,-84.4 19.7,-104.1 6.6,-111.7"/><polygon class="stand s2" points="19.7,-84.4 335.7,-266.8 335.7,-286.5 19.7,-104.1"/><polygon class="stand tp" points="6.6,-111.7 322.5,-294.1 335.7,-286.5 19.7,-104.1"/><polygon class="stand s1" points="19.7,-84.4 32.9,-76.8 32.9,-90.4 19.7,-98.0"/><polygon class="stand s2" points="32.9,-76.8 348.8,-259.2 348.8,-272.8 32.9,-90.4"/><polygon class="stand tp" points="19.7,-98.0 335.7,-280.4 348.8,-272.8 32.9,-90.4"/><polygon class="stand s1" points="32.9,-76.8 46.1,-69.2 46.1,-76.8 32.9,-84.4"/><polygon class="stand s2" points="46.1,-69.2 362.0,-251.6 362.0,-259.2 46.1,-76.8"/><polygon class="stand tp" points="32.9,-84.4 348.8,-266.8 362.0,-259.2 46.1,-76.8"/><polyline class="rail" points="46.1,-83.6 362.0,-266.0"/><polyline class="post" points="46.1,-76.8 46.1,-83.6"/><polyline class="post" points="65.8,-88.2 65.8,-95.0"/><polyline class="post" points="85.6,-99.6 85.6,-106.4"/><polyline class="post" points="105.3,-111.0 105.3,-117.8"/><polyline class="post" points="125.1,-122.4 125.1,-129.2"/><polyline class="post" points="144.8,-133.8 144.8,-140.6"/><polyline class="post" points="164.5,-145.2 164.5,-152.0"/><polyline class="post" points="184.3,-156.6 184.3,-163.4"/><polyline class="post" points="204.0,-168.0 204.0,-174.8"/><polyline class="post" points="223.8,-179.4 223.8,-186.2"/><polyline class="post" points="243.5,-190.8 243.5,-197.6"/><polyline class="post" points="263.3,-202.2 263.3,-209.0"/><polyline class="post" points="283.0,-213.6 283.0,-220.4"/><polyline class="post" points="302.8,-225.0 302.8,-231.8"/><polyline class="post" points="322.5,-236.4 322.5,-243.2"/><polyline class="post" points="342.3,-247.8 342.3,-254.6"/><polyline class="post" points="362.0,-259.2 362.0,-266.0"/><polygon class="mezz s1" points="26.3,-35.0 39.5,-27.4 39.5,-30.4 26.3,-38.0"/><polygon class="mezz s2" points="39.5,-27.4 394.9,-232.6 394.9,-235.6 39.5,-30.4"/><polygon class="mezz tp" points="26.3,-38.0 381.7,-243.2 394.9,-235.6 39.5,-30.4"/><polyline class="rail" points="59.2,-49.4 375.2,-231.8"/><polyline class="post" points="59.2,-41.8 59.2,-49.4"/><polyline class="post" points="79.0,-53.2 79.0,-60.8"/><polyline class="post" points="98.7,-64.6 98.7,-72.2"/><polyline class="post" points="118.5,-76.0 118.5,-83.6"/><polyline class="post" points="138.2,-87.4 138.2,-95.0"/><polyline class="post" points="158.0,-98.8 158.0,-106.4"/><polyline class="post" points="177.7,-110.2 177.7,-117.8"/><polyline class="post" points="197.5,-121.6 197.5,-129.2"/><polyline class="post" points="217.2,-133.0 217.2,-140.6"/><polyline class="post" points="236.9,-144.4 236.9,-152.0"/><polyline class="post" points="256.7,-155.8 256.7,-163.4"/><polyline class="post" points="276.4,-167.2 276.4,-174.8"/><polyline class="post" points="296.2,-178.6 296.2,-186.2"/><polyline class="post" points="315.9,-190.0 315.9,-197.6"/><polyline class="post" points="335.7,-201.4 335.7,-209.0"/><polyline class="post" points="355.4,-212.8 355.4,-220.4"/><polyline class="post" points="375.2,-224.2 375.2,-231.8"/><polyline class="rt c" points="25.0,-30.0 42.1,-42.2 79.0,-62.7 158.0,-108.3" marker-end="url(#ah-c)"/><polyline class="rt p" points="-46.1,123.1 0.0,96.5 29.6,60.4 58.6,36.1 107.9,14.4 133.0,-31.9 194.8,-72.2" marker-end="url(#ah-p)"/><polygon class="tread s1" points="-26.3,-111.0 -19.7,-107.2 -19.7,-108.7 -26.3,-112.5"/><polygon class="tread s2" points="-19.7,-107.2 0.0,-118.6 0.0,-120.1 -19.7,-108.7"/><polygon class="tread tp" points="-26.3,-112.5 -6.6,-123.9 0.0,-120.1 -19.7,-108.7"/><polygon class="tread s1" points="-19.7,-102.6 -13.2,-98.8 -13.2,-100.3 -19.7,-104.1"/><polygon class="tread s2" points="-13.2,-98.8 6.6,-110.2 6.6,-111.7 -13.2,-100.3"/><polygon class="tread tp" points="-19.7,-104.1 0.0,-115.5 6.6,-111.7 -13.2,-100.3"/><polygon class="tread s1" points="-13.2,-94.2 -6.6,-90.4 -6.6,-92.0 -13.2,-95.8"/><polygon class="tread s2" points="-6.6,-90.4 13.2,-101.8 13.2,-103.4 -6.6,-92.0"/><polygon class="tread tp" points="-13.2,-95.8 6.6,-107.2 13.2,-103.4 -6.6,-92.0"/><polygon class="tread s1" points="-6.6,-85.9 0.0,-82.1 0.0,-83.6 -6.6,-87.4"/><polygon class="tread s2" points="0.0,-82.1 19.7,-93.5 19.7,-95.0 0.0,-83.6"/><polygon class="tread tp" points="-6.6,-87.4 13.2,-98.8 19.7,-95.0 0.0,-83.6"/><polygon class="tread s1" points="0.0,-77.5 6.6,-73.7 6.6,-75.2 0.0,-79.0"/><polygon class="tread s2" points="6.6,-73.7 26.3,-85.1 26.3,-86.6 6.6,-75.2"/><polygon class="tread tp" points="0.0,-79.0 19.7,-90.4 26.3,-86.6 6.6,-75.2"/><polygon class="tread s1" points="6.6,-69.2 13.2,-65.4 13.2,-66.9 6.6,-70.7"/><polygon class="tread s2" points="13.2,-65.4 32.9,-76.8 32.9,-78.3 13.2,-66.9"/><polygon class="tread tp" points="6.6,-70.7 26.3,-82.1 32.9,-78.3 13.2,-66.9"/><polygon class="tread s1" points="13.2,-60.8 19.7,-57.0 19.7,-58.5 13.2,-62.3"/><polygon class="tread s2" points="19.7,-57.0 39.5,-68.4 39.5,-69.9 19.7,-58.5"/><polygon class="tread tp" points="13.2,-62.3 32.9,-73.7 39.5,-69.9 19.7,-58.5"/><polygon class="tread s1" points="19.7,-52.4 26.3,-48.6 26.3,-50.2 19.7,-54.0"/><polygon class="tread s2" points="26.3,-48.6 46.1,-60.0 46.1,-61.6 26.3,-50.2"/><polygon class="tread tp" points="19.7,-54.0 39.5,-65.4 46.1,-61.6 26.3,-50.2"/><polygon class="tread s1" points="26.3,-44.1 32.9,-40.3 32.9,-41.8 26.3,-45.6"/><polygon class="tread s2" points="32.9,-40.3 52.7,-51.7 52.7,-53.2 32.9,-41.8"/><polygon class="tread tp" points="26.3,-45.6 46.1,-57.0 52.7,-53.2 32.9,-41.8"/><polygon class="tread s1" points="32.9,-35.7 39.5,-31.9 39.5,-33.4 32.9,-37.2"/><polygon class="tread s2" points="39.5,-31.9 59.2,-43.3 59.2,-44.8 39.5,-33.4"/><polygon class="tread tp" points="32.9,-37.2 52.7,-48.6 59.2,-44.8 39.5,-33.4"/><polyline class="stringer" points="-26.3,-109.8 39.5,-30.8"/><polyline class="stringer" points="-6.6,-121.2 59.2,-42.2"/><polyline class="rail" points="-26.3,-120.8 39.5,-41.8"/><polygon class="land s1" points="2.6,-25.8 19.7,-16.0 19.7,-19.0 2.6,-28.9"/><polygon class="land s2" points="19.7,-16.0 39.5,-27.4 39.5,-30.4 19.7,-19.0"/><polygon class="land tp" points="2.6,-28.9 22.4,-40.3 39.5,-30.4 19.7,-19.0"/><polygon class="land s1" points="19.7,-16.0 46.1,-0.8 46.1,-3.8 19.7,-19.0"/><polygon class="land s2" points="46.1,-0.8 85.6,-23.6 85.6,-26.6 46.1,-3.8"/><polygon class="land tp" points="19.7,-19.0 59.2,-41.8 85.6,-26.6 46.1,-3.8"/><polygon class="mezz s1" points="46.1,-0.8 92.1,25.8 92.1,22.8 46.1,-3.8"/><polygon class="mezz s2" points="92.1,25.8 111.9,14.4 111.9,11.4 92.1,22.8"/><polygon class="mezz tp" points="46.1,-3.8 65.8,-15.2 111.9,11.4 92.1,22.8"/><polyline class="rail" points="59.2,-49.4 85.6,-34.2"/><polyline class="post" points="59.2,-41.8 59.2,-49.4"/><polyline class="post" points="72.4,-34.2 72.4,-41.8"/><polyline class="post" points="85.6,-26.6 85.6,-34.2"/><polyline class="rail" points="85.6,-34.2 65.8,-22.8"/><polyline class="post" points="85.6,-26.6 85.6,-34.2"/><polyline class="post" points="65.8,-15.2 65.8,-22.8"/><polyline class="rail" points="65.8,-22.8 111.9,3.8"/><polyline class="post" points="65.8,-15.2 65.8,-22.8"/><polyline class="post" points="81.2,-6.3 81.2,-13.9"/><polyline class="post" points="96.5,2.5 96.5,-5.1"/><polyline class="post" points="111.9,11.4 111.9,3.8"/><polygon class="tread s1" points="92.1,26.6 99.7,30.9 99.7,29.4 92.1,25.1"/><polygon class="tread s2" points="99.7,30.9 119.4,19.5 119.4,18.0 99.7,29.4"/><polygon class="tread tp" points="92.1,25.1 111.9,13.7 119.4,18.0 99.7,29.4"/><polygon class="tread s1" points="99.7,35.2 107.2,39.6 107.2,38.1 99.7,33.7"/><polygon class="tread s2" points="107.2,39.6 126.9,28.2 126.9,26.7 107.2,38.1"/><polygon class="tread tp" points="99.7,33.7 119.4,22.3 126.9,26.7 107.2,38.1"/><polygon class="tread s1" points="107.2,43.9 114.7,48.2 114.7,46.7 107.2,42.4"/><polygon class="tread s2" points="114.7,48.2 134.5,36.8 134.5,35.3 114.7,46.7"/><polygon class="tread tp" points="107.2,42.4 126.9,31.0 134.5,35.3 114.7,46.7"/><polygon class="tread s1" points="114.7,52.5 122.2,56.9 122.2,55.4 114.7,51.0"/><polygon class="tread s2" points="122.2,56.9 142.0,45.5 142.0,44.0 122.2,55.4"/><polygon class="tread tp" points="114.7,51.0 134.5,39.6 142.0,44.0 122.2,55.4"/><polygon class="tread s1" points="122.2,61.2 129.8,65.5 129.8,64.0 122.2,59.7"/><polygon class="tread s2" points="129.8,65.5 149.5,54.1 149.5,52.6 129.8,64.0"/><polygon class="tread tp" points="122.2,59.7 142.0,48.3 149.5,52.6 129.8,64.0"/><polygon class="tread s1" points="129.8,69.8 137.3,74.2 137.3,72.7 129.8,68.3"/><polygon class="tread s2" points="137.3,74.2 157.0,62.8 157.0,61.3 137.3,72.7"/><polygon class="tread tp" points="129.8,68.3 149.5,56.9 157.0,61.3 137.3,72.7"/><polygon class="tread s1" points="137.3,78.5 144.8,82.8 144.8,81.3 137.3,77.0"/><polygon class="tread s2" points="144.8,82.8 164.5,71.4 164.5,69.9 144.8,81.3"/><polygon class="tread tp" points="137.3,77.0 157.0,65.6 164.5,69.9 144.8,81.3"/><polyline class="stringer" points="92.1,27.7 144.8,84.0"/><polyline class="stringer" points="111.9,16.3 164.5,72.6"/><polyline class="rail" points="111.9,5.3 164.5,61.6"/><polyline class="rt c" points="88.9,-156.6 2.0,-106.4 51.3,-42.2 71.1,-30.8 63.2,-20.1 40.1,-20.5 25.0,-30.0"/><polyline class="rt g" points="115.2,-237.5 151.4,-216.6 173.8,-195.3" marker-end="url(#ah-g)"/><g class="pill n"><rect x="144.5" y="-288.1" width="79.6" height="29.0" rx="10.0"/><text x="184.3" y="-273.1" style="font-size:17px">1F 館内</text></g><g class="pill g"><rect x="193.7" y="-275.8" width="139.2" height="50.0" rx="10.0"/><text x="263.3" y="-259.8" style="font-size:20px">観客席（1F）</text><text class="sub" x="263.3" y="-238.4" style="font-size:16.0px">保護者・関係者</text></g><g class="pill c"><rect x="222.4" y="-169.8" width="128.0" height="50.0" rx="10.0"/><text x="286.4" y="-153.8" style="font-size:20px">中二階</text><text class="sub" x="286.4" y="-132.4" style="font-size:16.0px">撮影する人だけ</text></g><g class="pill w"><rect x="237.2" y="-62.1" width="157.5" height="33.0" rx="10.0"/><text x="315.9" y="-45.1" style="font-size:21px">プール（50m）</text></g><g class="pill p"><rect x="416.4" y="-74.2" width="180.9" height="46.4" rx="10.0"/><text x="506.8" y="-59.1" style="font-size:18px">プールサイド（B1）</text><text class="sub" x="506.8" y="-39.8" style="font-size:14.4px">選手・審判・引率者</text></g><g class="pill p"><rect x="-92.8" y="15.7" width="133.0" height="31.0" rx="10.0"/><text x="-26.3" y="31.7" style="font-size:19px">更衣室（B1）</text></g><g class="pill n"><rect x="-36.5" y="-31.6" width="64.0" height="28.0" rx="10.0"/><text x="-4.5" y="-17.1" style="font-size:16px">踊り場</text></g><g class="pill n"><rect x="83.5" y="66.9" width="48.0" height="28.0" rx="10.0"/><text x="107.5" y="81.4" style="font-size:16px">階段</text></g><g class="pill n"><rect x="522.7" y="-161.7" width="48.0" height="28.0" rx="10.0"/><text x="546.7" y="-147.2" style="font-size:16px">階段</text></g><g class="pill n"><rect x="-109.4" y="133.4" width="114.6" height="28.0" rx="10.0"/><text x="-52.1" y="147.9" style="font-size:16px">EV・階段から</text></g><g class="pill n"><rect x="-50.0" y="51.8" width="100.0" height="26.0" rx="10.0"/><text x="0.0" y="65.3" style="font-size:14px">体育施設入口</text></g><g class="pill n"><rect x="49.6" y="-14.6" width="86.0" height="26.0" rx="10.0"/><text x="92.6" y="-1.1" style="font-size:14px">プール入口</text></g><g class="pill g"><rect x="109.4" y="-262.8" width="72.0" height="26.0" rx="10.0"/><text x="145.4" y="-249.3" style="font-size:14px">観客席扉</text></g></svg><!-- /fig:A --></div>
+      <p class="fig-hint no-print">図は<wbr>横にずらして<wbr>見られます</p>
+      <ul class="legend">
+        <li><span class="sw sw-g"></span><span><b>保護者・関係者</b><br>1F 館内 → 観客席扉 → 観客席</span></li>
+        <li><span class="sw sw-c"></span><span><b>撮影する人</b><br>観客席の端の階段を下りる → 踊り場で折り返し、<wbr>階段の下をくぐる → 中二階</span></li>
+        <li><span class="sw sw-p"></span><span><b>選手・引率者</b><br>EV・階段で B1 へ → 体育施設入口 → 更衣室 → シャワー → プールサイド</span></li>
+      </ul>
+    </figure>
+
+    <figure class="pg-fig">
+      <figcaption class="fig-cap"><span class="fig-no">図2</span>1F：<wbr>観客席扉と、<wbr>B1 へ下りる EV・階段</figcaption>
+      <div class="fig-box"><!-- fig:B --><svg class="plan" viewBox="-44 56 374 584" role="img" aria-labelledby="fb-t"><title id="fb-t">協生館1Fの略図。上にメインエントランス、左下にサブエントランス。保護者・関係者はプールの上にある観客席へ、観客席扉8から入る。選手・引率者は、日吉メディカルクリニック（S01）の横のEV・階段でB1へ下りる。</title><defs><marker id="ah-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah p"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah g"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah c"/></marker><linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient><pattern id="p-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch"/></pattern></defs><polygon class="bldg" points="60,135 98,135 110,114 170,114 182,135 272,135 272,258 306,258 306,520 250,520 250,626 60,626"/><rect class="room" x="98" y="140" width="56" height="42"/><text class="rn" x="126.0" y="161.0">ローソン</text><rect class="room" x="158" y="140" width="30" height="42"/><rect class="room" x="192" y="140" width="78" height="114"/><text class="rn" x="231.0" y="197.0">ウェルネス</text><rect class="room" x="62" y="208" width="62" height="72"/><text class="rn" x="93.0" y="244.0">HUB</text><rect class="room" x="94" y="296" width="30" height="36"/><rect class="room" x="166" y="294" width="24" height="42"/><rect class="room" x="62" y="415" width="68" height="116"/><rect class="room" x="166" y="410" width="24" height="34"/><rect class="room" x="156" y="498" width="92" height="126"/><text class="rn" x="202.0" y="561.0">保育園</text><rect class="room" x="100" y="566" width="54" height="58"/><text class="rn" x="96" y="466">クリニック</text><text class="rn sm" x="96" y="482">（S01）</text><text class="rn sm" x="127" y="590">防災センター</text><rect class="core" x="62" y="158" width="30" height="30"/><rect class="core" x="166" y="258" width="24" height="34"/><rect class="core" x="62" y="386" width="30" height="28"/><rect class="core" x="166" y="470" width="24" height="26"/><rect class="void" x="112" y="352" width="78" height="50"/><text class="rn sm" x="151" y="377">吹き抜け</text><rect class="poolarea" x="200" y="262" width="104" height="256"/><rect class="standarea" x="200" y="262" width="26" height="256"/><text class="rn vt" x="213" y="330">観客席</text><text class="rn" x="266" y="380">プール</text><text class="rn sm" x="266" y="396">（B1）の上</text><rect class="ev" x="132" y="440" width="52" height="40" rx="4"/><text class="evt" x="158" y="460">EV・階段</text><polyline class="ent" points="140,84 140,110" marker-end="url(#ah-p)"/><polyline class="ent" points="22,560 54,560" marker-end="url(#ah-p)"/><polyline class="rt g" points="254,458 236,442 214,438" marker-end="url(#ah-g)"/><polyline class="rt p" points="158,510 158,488" marker-end="url(#ah-p)"/><rect class="door" x="197" y="428" width="6" height="20" rx="1"/><g class="pill n"><rect x="71.2" y="59.2" width="137.5" height="25.5" rx="10.0"/><text x="140.0" y="72.5" style="font-size:13.5px">メインエントランス</text></g><g class="pill n"><rect x="-38.0" y="581.2" width="124.0" height="25.5" rx="10.0"/><text x="24.0" y="594.5" style="font-size:13.5px">サブエントランス</text></g><g class="pill g"><rect x="212.2" y="454.9" width="91.6" height="38.3" rx="10.0"/><text x="258.0" y="467.9" style="font-size:13.5px">観客席扉</text><text class="sub" x="258.0" y="482.4" style="font-size:10.8px">保護者・関係者</text></g><g class="pill p"><rect x="102.8" y="512.9" width="110.5" height="38.3" rx="10.0"/><text x="158.0" y="525.9" style="font-size:13.5px">選手・引率者は</text><text class="sub" x="158.0" y="540.4" style="font-size:10.8px">ここから B1 へ</text></g></svg><!-- /fig:B --></div>
+      <p class="fig-note">協生館のフロアマップを<wbr>もとにした<wbr>略図です</p>
+    </figure>
+  </section>
+
+  <!-- ========== 保護者・関係者の方へ ========== -->
+  <section id="family" class="reader pl-g" aria-labelledby="h-family">
+    <h2 id="h-family"><span class="reader-tag">観戦・撮影</span>保護者・関係者の方へ</h2>
+    <p class="lead-s">観戦できるのは、<wbr>参加校の<wbr>保護者・関係者だけです</p>
+
+    <ol class="pg-flow">
       <li>
-        <h3>解錠<span class="tag">施設</span></h3>
-        <p>申請書の解錠箇所を、防災センター・運営サービスが申請時刻に解錠。</p>
+        <p class="flow-tag">来る</p>
+        <h3>公共交通機関で<wbr>お越しください</h3>
+        <p>車で入る必要があるときは、<wbr>利用日の1週間前までに、<wbr>各校の引率責任者を通して、<wbr>案内メールの連絡先に<wbr>ご相談ください</p>
       </li>
       <li>
-        <h3>受付<span class="tag">現場責任者</span><span class="tag">引率責任者</span></h3>
-        <p>現場責任者が体育施設入口で、各校の引率責任者と人数を確認。</p>
+        <p class="flow-tag">入る</p>
+        <h3>1F の館内から、<wbr>観客席扉へ</h3>
+        <p>協生館 1F の館内から、<wbr>観客席扉を通って<wbr>観客席に入ります（図1・図2）<br>プール（B1）への入口は<wbr>使いません</p>
       </li>
       <li>
-        <h3>更衣<span class="tag">選手</span></h3>
-        <p>選手は申請した更衣室で着替え、貴重品はチームでまとめて管理。</p>
+        <p class="flow-tag">観る</p>
+        <h3>観客席（1F）で<wbr>観戦・待機</h3>
+        <dl class="dos">
+          <div class="do"><dt>できること</dt><dd><ul><li>観戦・待機</li><li>飲食</li></ul></dd></div>
+          <div class="dont"><dt>しないこと</dt><dd><ul><li>着替え</li><li>荷物を広げて<wbr>場所を取ること</li><li>プールサイド（B1）に<wbr>下りること</li></ul></dd></div>
+        </dl>
+        <p class="pg-note">出番でない選手も、<wbr>観客席に<wbr>いることがあります</p>
+      </li>
+      <li id="photo">
+        <p class="flow-tag">撮る</p>
+        <h3>撮影は<wbr>中二階からだけ</h3>
+        <p>撮影できるのは、<wbr>参加校の<wbr>保護者・関係者だけです<br>観客席の端（左右どちらでも）の<wbr>階段を下り、<wbr>踊り場で折り返して、<wbr>階段の下をくぐると<wbr>中二階です（図1）</p>
+        <ul class="rules">
+          <li>自校の選手の<wbr>記録・応援のための<wbr>撮影に限ります</li>
+          <li>撮った写真・動画は、<wbr>SNS や Web に<wbr>公開しないでください</li>
+          <li>三脚は<wbr>使えません</li>
+          <li>中二階は<wbr>通路の幅しかありません<br>撮影の間のほかは<wbr>立ち止まらないでください</li>
+          <li>手すりに<wbr>寄りかかったり、<wbr>身を乗り出したり<wbr>しないでください</li>
+          <li>中二階の先の階段から<wbr>プールサイドに<wbr>下りないでください</li>
+          <li>報道・営利目的の撮影は、<wbr>主催者の<wbr>事前の承認が必要です</li>
+        </ul>
+        <p class="pg-note">撮り終えたら<wbr>観客席に<wbr>戻ってください</p>
       </li>
       <li>
-        <h3>練習・試合<span class="tag">全員</span></h3>
-        <p>プールサイドは選手・審判・引率者のみ。保護者は観客席へ。</p>
-      </li>
-      <li>
-        <h3>更衣・退出<span class="tag">全員</span></h3>
-        <p>最終試合後30分以内に、全員が着替えを終えて退出。</p>
-      </li>
-      <li>
-        <h3>原状回復<span class="tag">現場責任者</span></h3>
-        <p>現場責任者が更衣室・観客席・プールサイドを巡回し、忘れ物とゴミを確認。</p>
-      </li>
-      <li>
-        <h3>退館<span class="tag">現場責任者</span></h3>
-        <p>全員の退館を確認し、施錠の要否を防災センターに連絡。</p>
+        <p class="flow-tag">帰る</p>
+        <h3>元どおりにして<wbr>帰る</h3>
+        <ul class="rules">
+          <li>ゴミは<wbr>持ち帰ってください</li>
+          <li>座っていた所に<wbr>忘れ物がないか<wbr>見てください</li>
+        </ul>
+        <p class="pg-note">貴重品は<wbr>ご自身で<wbr>管理してください<br>紛失・盗難について、<wbr>主催者・施設は<wbr>責任を負いかねます</p>
       </li>
     </ol>
   </section>
 
-  <!-- ========== 施設利用ルール ========== -->
-  <section id="rules" aria-labelledby="h-rules">
-    <h2 id="h-rules">施設利用ルール</h2>
-    <dl class="pg-rules">
-      <div class="rule-top">
-        <dt>着替え<small>最重要</small></dt>
-        <dd>申請した更衣室に限る。観客席・通路・プールサイドでの着替えは禁止。</dd>
-      </div>
-      <div>
-        <dt>更衣室</dt>
-        <dd>他校は申請した更衣室を使う（大学・高校の部員用更衣室とは分ける）。</dd>
-      </div>
-      <div>
-        <dt>観客席</dt>
-        <dd>保護者・関係者の観戦と待機に限る。着替えと荷物の広げ置きは禁止。</dd>
-      </div>
-      <div>
-        <dt>動線</dt>
-        <dd>体育施設入口から入館し、申請外の区画には立ち入らない。</dd>
-      </div>
-      <div>
-        <dt>貴重品</dt>
-        <dd>各校でまとめて管理する。紛失・盗難について、主催者・施設は責任を負わない。</dd>
-      </div>
-      <div>
-        <dt>ゴミ</dt>
-        <dd>各校で持ち帰る。</dd>
-      </div>
-      <div>
-        <dt>撮影</dt>
-        <dd>私的な撮影は可。SNSでの公開は不可。報道・営利目的は主催者の承認が必要。三脚は使用不可。</dd>
-      </div>
-      <div>
-        <dt>車両</dt>
-        <dd>原則として公共交通機関で来場する。入構が必要な場合は、事前に別紙で申請する。</dd>
-      </div>
-    </dl>
+  <!-- ========== 選手・引率者の方へ ========== -->
+  <section id="team" class="reader pl-p" aria-labelledby="h-team">
+    <h2 id="h-team"><span class="reader-tag">参加校</span>選手・引率者の方へ</h2>
+    <p class="lead-s">引率責任者は、<wbr>自校の選手・保護者の<wbr>行動に<wbr>責任を持ってください</p>
+
+    <ol class="pg-flow">
+      <li>
+        <p class="flow-tag">前日まで</p>
+        <h3>案内メールを<wbr>確かめる</h3>
+        <p>利用日の1週間前に、<wbr>日時・更衣室・<wbr>現場責任者（慶應高校の指導者）を<wbr>引率責任者に<wbr>お知らせします</p>
+        <p>車で入る必要があるときは、<wbr>利用日の1週間前までに、<wbr>案内メールの連絡先に<wbr>ご連絡ください</p>
+      </li>
+      <li>
+        <p class="flow-tag">入る</p>
+        <h3>EV・階段で B1 へ</h3>
+        <p>協生館 1F の、<wbr>日吉メディカルクリニック（S01）の横の<wbr>EV・階段で B1 に<wbr>下ります（図2）<br>体育施設入口から<wbr>廊下2 へ（図3）</p>
+        <p>着いたら、<wbr>引率責任者が<wbr>現場責任者に<wbr>人数を伝えてください</p>
+      </li>
+      <li>
+        <p class="flow-tag">着替える</p>
+        <h3>学生用の更衣室で<wbr>着替える</h3>
+        <p>男子・女子それぞれの<wbr>学生用更衣室を<wbr>使います（図3）</p>
+        <ul class="rules">
+          <li><b>着替えは<wbr>更衣室だけ</b></li>
+          <li>更衣室・シャワー室では、<wbr>スマホやカメラを<wbr>使わないでください</li>
+          <li>貴重品は、<wbr>各校で<wbr>まとめて管理してください</li>
+        </ul>
+        <figure class="pg-fig in-flow">
+          <figcaption class="fig-cap"><span class="fig-no">図3</span>B1：<wbr>EV・階段から<wbr>更衣室、<wbr>プールサイドへ</figcaption>
+          <div class="fig-scroll"><!-- fig:C --><svg class="plan wide" viewBox="196 30 510 400" role="img" aria-labelledby="fc-t"><title id="fc-t">B1の略図。EV・階段から体育施設入口1を通って廊下2へ。男子は2から更衣室、シャワー、4を通り、女子は3から更衣室、シャワー、5を通る。どちらも通路に出て、プールサイドへ。</title><defs><marker id="ah-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah p"/></marker><marker id="ah-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah g"/></marker><marker id="ah-c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" class="ah c"/></marker><linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient><pattern id="p-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hatch"/></pattern></defs><rect class="water" x="150" y="40" width="210" height="160"/><rect class="deckp" x="360" y="40" width="18" height="172"/><rect class="deckp" x="150" y="200" width="228" height="12"/><line class="lane" x1="150" y1="56" x2="360" y2="56"/><line class="lane" x1="150" y1="72" x2="360" y2="72"/><line class="lane" x1="150" y1="88" x2="360" y2="88"/><line class="lane" x1="150" y1="104" x2="360" y2="104"/><line class="lane" x1="150" y1="120" x2="360" y2="120"/><line class="lane" x1="150" y1="136" x2="360" y2="136"/><line class="lane" x1="150" y1="152" x2="360" y2="152"/><line class="lane" x1="150" y1="168" x2="360" y2="168"/><line class="lane" x1="150" y1="184" x2="360" y2="184"/><rect class="room" x="378" y="92" width="62" height="60"/><text class="rn" x="409.0" y="122.0">採暖室</text><rect class="room" x="378" y="186" width="66" height="44"/><text class="rn" x="411.0" y="208.0">監視室</text><rect class="room" x="378" y="232" width="66" height="58"/><text class="rn" x="411.0" y="261.0">教員控室</text><rect class="room" x="452" y="316" width="108" height="100"/><text class="rn" x="506.0" y="366.0">トレーニング室</text><rect class="room" x="560" y="316" width="130" height="100"/><text class="rn" x="625.0" y="366.0">エクササイズ</text><rect class="room" x="330" y="330" width="104" height="90"/><text class="rn" x="382.0" y="375.0">トイレ</text><rect class="room" x="468" y="92" width="70" height="60"/><rect class="room" x="560" y="92" width="130" height="60"/><rect class="pass" x="378" y="152" width="262" height="24"/><text class="rn" x="612" y="164">通路</text><rect class="lock" x="452" y="176" width="94" height="30"/><text class="rn dk" x="507.0" y="191.0">シャワー</text><rect class="lock" x="560" y="176" width="80" height="30"/><text class="rn dk" x="608.0" y="191.0">シャワー</text><rect class="lock" x="452" y="206" width="94" height="84"/><text class="rn dk" x="507.0" y="258.0">更衣室（男）</text><rect class="lock" x="560" y="206" width="80" height="84"/><text class="rn dk" x="608.0" y="258.0">更衣室（女）</text><rect class="pass" x="330" y="290" width="370" height="26"/><text class="rn" x="670" y="303">廊下2</text><rect class="ev" x="230" y="300" width="86" height="80" rx="4"/><text class="evt" x="273" y="350">EV・階段</text><text class="rn sm" x="273" y="366">（1F から）</text><polyline class="rt p" points="273,318 300,300 504,300 504,166 384,166" marker-end="url(#ah-p)"/><polyline class="rt p dot" points="504,306 600,306 600,160 384,160" marker-end="url(#ah-p)"/><rect class="door" x="315" y="291" width="6" height="22" rx="1"/><rect class="door" x="494" y="173" width="20" height="6" rx="1"/><rect class="door" x="590" y="173" width="20" height="6" rx="1"/><rect class="door" x="494" y="287" width="20" height="6" rx="1"/><rect class="door" x="590" y="287" width="20" height="6" rx="1"/><g class="pill n"><rect x="253.0" y="255.5" width="94.0" height="25.0" rx="10.0"/><text x="300.0" y="268.5" style="font-size:13px">体育施設入口</text></g><g class="pill n"><rect x="511.5" y="115.5" width="81.0" height="25.0" rx="10.0"/><text x="552.0" y="128.5" style="font-size:13px">プール入口</text></g><g class="pill w"><rect x="222.7" y="105.5" width="130.6" height="29.0" rx="10.0"/><text x="288.0" y="120.5" style="font-size:17px">プール（50m）</text></g><text class="rn vt" x="369" y="126">プールサイド</text></svg><!-- /fig:C --></div>
+          <ul class="legend">
+            <li><span class="sw sw-p"></span><span><b>男子</b>　体育施設入口 → 廊下2 → 更衣室（男）→ シャワー → 通路 → プールサイド</span></li>
+            <li><span class="sw sw-p sw-dot"></span><span><b>女子</b>　体育施設入口 → 廊下2 → 更衣室（女）→ シャワー → 通路 → プールサイド</span></li>
+          </ul>
+        </figure>
+      </li>
+      <li>
+        <p class="flow-tag">プールへ</p>
+        <h3>シャワーを通って<wbr>プールサイドへ</h3>
+        <p>更衣室から<wbr>シャワー室を通り、<wbr>その先の通路から<wbr>プールサイドへ（図3・図1）</p>
+      </li>
+      <li>
+        <p class="flow-tag">練習・試合</p>
+        <h3>プールサイド（B1）</h3>
+        <p>入れるのは、<wbr>選手・審判・<wbr>引率者だけです<br>保護者・関係者は<wbr>観客席へ</p>
+        <ul class="rules">
+          <li>飲食禁止<br>（選手の水分補給は<wbr>できます）</li>
+          <li>本部席の周りで<wbr>立ち止まらないでください</li>
+          <li>引率責任者は、<wbr>プールサイドで<wbr>自校の選手を<wbr>見守ってください</li>
+        </ul>
+      </li>
+      <li>
+        <p class="flow-tag">帰る</p>
+        <h3>30分以内に<wbr>着替えて出る</h3>
+        <ul class="rules">
+          <li>最終試合のあと<wbr>30分以内に、<wbr>着替えを終えて<wbr>出てください</li>
+          <li>更衣室の床・ベンチ・ロッカーを<wbr>元どおりにし、<wbr>忘れ物とゴミを<wbr>確かめてください</li>
+          <li>ゴミは<wbr>各校で<wbr>持ち帰ってください</li>
+          <li>引率責任者は、<wbr>自校の全員が<wbr>退館するまで<wbr>残ってください</li>
+        </ul>
+      </li>
+    </ol>
   </section>
 
-  <!-- ========== 緊急時 ========== -->
-  <section id="emergency" aria-labelledby="h-emergency">
-    <h2 id="h-emergency">緊急時の対応</h2>
+  <!-- ========== けが・体調不良のとき（全員） ========== -->
+  <section id="sos" aria-labelledby="h-sos">
+    <h2 id="h-sos">けが・体調不良のとき</h2>
+    <p class="sos-lead">近くの大人が<wbr>すぐ動く。<wbr>迷ったら119。</p>
+    <ol class="sos-steps">
+      <li>プレーを止め、<wbr>プールサイドの<wbr>本部席にいる<wbr>慶應のスタッフに<wbr>知らせる</li>
+      <li>意識がない・<wbr>呼吸がおかしいときは、<wbr>すぐ <b>119</b> に通報し、<wbr><b>AED</b> を<wbr>持ってくる</li>
+      <li><b>防災センター</b>に連絡し、<wbr>救急車の誘導を<wbr>頼む</li>
+      <li>引率責任者が、<wbr>本人の学校と<wbr>保護者に<wbr>連絡する</li>
+    </ol>
     <ul class="hotlines">
       <li class="hot-primary">
         <span class="hot-label">けが人・急病人</span>
@@ -161,74 +237,20 @@
         <span class="hot-num"><a href="tel:119">119</a></span>
       </li>
       <li>
-        <span class="hot-label">救急車の誘導の依頼・施設の緊急連絡</span>
+        <span class="hot-label">救急車の誘導・<wbr>施設の緊急連絡（1F・S02〜S03）</span>
         <strong>協生館防災センター</strong>
         <span class="hot-num"><a href="tel:0455642452">045-564-2452</a><small>内線37100</small></span>
       </li>
     </ul>
-
-    <p>練習・試合中は、審判とは別に、各校の引率責任者がプールサイドで自校の選手を見守る。</p>
-    <h3>けが人・急病人が出たら</h3>
-    <ol class="steps pg-steps">
-      <li><p>プレーを止め、現場責任者に知らせる。</p></li>
-      <li><p>必要なら119番に通報する。<br>AEDの設置場所：<span class="tbc" data-v="aed">【要確認】</span></p></li>
-      <li><p>防災センターに連絡し、救急車の誘導を依頼する。</p></li>
-      <li><p>引率責任者が、本人の学校と保護者に連絡する。</p></li>
-      <li><p>現場責任者が経過を記録し、利用責任者（相澤）が翌日までに体育研究所へ報告する。</p></li>
-    </ol>
-    <div class="note">
-      <p>けがの補償は、各校が加入する保険で対応する。参加申込の時点で各校の加入を確認する。</p>
-    </div>
-  </section>
-
-  <!-- ========== 概要と運営体制 ========== -->
-  <section id="about" aria-labelledby="h-about">
-    <h2 id="h-about">概要と運営体制</h2>
-    <h3>概要</h3>
-    <dl class="spec pg-spec">
-      <div><dt>主催</dt><dd>慶應義塾高等学校水泳部（水球部門）</dd></div>
-      <div><dt>位置づけ</dt><dd>合同練習（練習試合形式・非公式）。入場料・参加費はなし</dd></div>
-      <div><dt>会場</dt><dd>慶應義塾日吉協生館プール</dd></div>
-      <div><dt>利用日時</dt><dd>申請書のとおり（利用日ごとに申請）</dd></div>
-      <div><dt>利用人数</dt><dd>1日あたり最大60名（選手・引率者・審判を含む）</dd></div>
-      <div><dt>観戦者</dt><dd>参加校の保護者・関係者のみ。一般向けの告知・集客はしない</dd></div>
-      <div><dt>申請</dt><dd>利用日ごとに、プール利用申込書と協生館解錠申請書を、大学水球部門の主務経由で提出する</dd></div>
-      <div><dt>参加校への案内</dt><dd>利用日の1週間前に、日付ごとの情報とこのページのURLを各校の引率責任者に送る</dd></div>
-    </dl>
-
-    <h3>運営体制と連絡先</h3>
-    <dl class="pg-roles">
-      <div>
-        <dt>利用責任者</dt>
-        <dd>相澤 宏次（慶應義塾高校水泳部 水球部門 監督）<small>連絡先は申込書・案内メールに記載</small></dd>
-      </div>
-      <div>
-        <dt>当日の現場責任者</dt>
-        <dd>慶應高校の指導者（氏名は「利用日」に記載）<small>連絡は利用責任者経由</small></dd>
-      </div>
-      <div>
-        <dt>各校の引率責任者</dt>
-        <dd>各校の教員または指導者1名以上<small>参加申込時に提出</small></dd>
-      </div>
-      <div>
-        <dt>緊急連絡先</dt>
-        <dd>協生館防災センター<small><a href="tel:0455642452">045-564-2452</a>（外線）／内線37100</small></dd>
-      </div>
-      <div>
-        <dt>利用中止の連絡（土日祝）</dt>
-        <dd>警備室<small><a href="tel:0455631115">045-563-1115</a></small></dd>
-      </div>
-    </dl>
-    <p class="pg-after">各校の引率責任者は、自校の選手・保護者の行動に責任を持ち、退館まで会場に残る。</p>
+    <p class="pg-note">けがの補償は、<wbr>各校が加入する<wbr>保険で<wbr>対応します。</p>
   </section>
 
 </main>
 
 <footer class="doc-footer pg-footer">
-  <p>主催　慶應義塾高等学校水泳部（水球部門）<br>このページは主催者が作成・管理しています。</p>
-  <p>最新版　<span class="pg-url">https://keiohighwp.github.io/pool-guide/</span><br>最終更新 <span data-updated></span></p>
+  <p>慶應義塾高校 水泳部 水球部門</p>
+  <p>最新版　<span class="pg-url">https://keiohighwp.github.io/pool-guide/</span><br>最終更新 2026年12月8日</p>
   <p class="no-print"><button type="button" class="btn" data-print>印刷・PDFにする</button></p>
-  <p class="no-print"><a href="mail.html">主催者用：案内メールの下書き</a></p>
 </footer>
 
 </body>

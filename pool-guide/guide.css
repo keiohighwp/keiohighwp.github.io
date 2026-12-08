@@ -1,10 +1,70 @@
 /* ==========================================================================
    合同練習 会場利用ガイド（/pool-guide/ だけで使う）
    色・字体は部のサイトの /assets/site.css のトークンをそのまま使う。
-   ここには、このページにしかない部品と印刷の設定だけを書く。
+   ここには、このページにしかない部品・図の色・印刷の設定だけを書く。
    ========================================================================== */
 
-/* ---------- ページ内の項目（上部に固定） ---------- */
+/* ---------- 色（場所ごとの色と、図の色） ----------
+   場所の色：観客席＝金、中二階（撮影）＝赤、選手（更衣室・プールサイド）＝紺
+   図の SVG には色を書かず、ここで決める（暗い画面と印刷でも読めるように） */
+.theme-doc {
+  --pl-g: #C98A2E;  --pl-g-bg: #FBF3E4;   /* 観客席・保護者 */
+  --pl-c: #B4182D;  --pl-c-bg: #FBEAEC;   /* 中二階・撮影 */
+  --pl-p: #0F2A5C;  --pl-p-bg: #E9EEF6;   /* 更衣室・選手 */
+  --pl-w: #2E6DA4;  --pl-w-bg: #E7F0F8;   /* プールサイド */
+
+  --fg-bg: #F7F9FC;
+  --fg-hall: #EEF1F5;      --fg-hall-ln: #AEB8C7;
+  --fg-slab: #DCE5F0;      --fg-slab-s1: #B9C6D6;  --fg-slab-s2: #C6D2E0;
+  --fg-rim: #FFFFFF;
+  --fg-w1: #9CC0E6;        --fg-w2: #5E8FC9;
+  --fg-rope1: #FFFFFF;     --fg-rope2: #C8303F;
+  --fg-goal: #FFFFFF;
+  --fg-stand: #E4CF92;     --fg-stand-s1: #C5AC66;  --fg-stand-s2: #D4BD7B;
+  --fg-mezz: #EDBDB6;      --fg-mezz-s1: #C98F87;   --fg-mezz-s2: #DBA59D;
+  --fg-lock: #E3E8F0;      --fg-lock-s1: #B8C2D1;   --fg-lock-s2: #C9D1DD;
+  --fg-tread: #7E8BA0;     --fg-tread-s: #556176;
+  --fg-wall: #CBD3DE;
+  --fg-rail: #3D4A60;
+  --fg-door: #0F2A5C;
+  --fg-shadow: rgba(15, 42, 92, .10);
+  --fg-room: #FFFFFF;      --fg-room-ln: #A9B4C4;
+  --fg-core: #9AA4B3;
+  --fg-pass: #F1F4F8;
+  --fg-ev: #FFE9A8;        --fg-ev-ln: #C98A2E;
+  --fg-txt: #3E4757;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-doc {
+    --pl-g: #E2B266;  --pl-g-bg: #2A2418;
+    --pl-c: #E2475B;  --pl-c-bg: #2E1A20;
+    --pl-p: #9DB8EA;  --pl-p-bg: #18233A;
+    --pl-w: #7FB2E0;  --pl-w-bg: #172A3D;
+
+    --fg-bg: #101A2C;
+    --fg-hall: #1E2A40;      --fg-hall-ln: #3A4A66;
+    --fg-slab: #23324C;      --fg-slab-s1: #18233A;  --fg-slab-s2: #1C2A44;
+    --fg-rim: #3B4C6A;
+    --fg-w1: #2E5C93;        --fg-w2: #1B3E6C;
+    --fg-rope1: #A9BCD6;     --fg-rope2: #E2475B;
+    --fg-goal: #D9E2EE;
+    --fg-stand: #7D6A35;     --fg-stand-s1: #5B4D24;  --fg-stand-s2: #6B5A2C;
+    --fg-mezz: #7E4943;      --fg-mezz-s1: #5C332F;   --fg-mezz-s2: #6C3E39;
+    --fg-lock: #2C3A55;      --fg-lock-s1: #1D283E;   --fg-lock-s2: #243149;
+    --fg-tread: #8592A8;     --fg-tread-s: #5E6A80;
+    --fg-wall: #2A3851;
+    --fg-rail: #AEB9CC;
+    --fg-door: #9DB8EA;
+    --fg-shadow: rgba(0, 0, 0, .35);
+    --fg-room: #1A2539;      --fg-room-ln: #3E4E6B;
+    --fg-core: #3A475E;
+    --fg-pass: #202D45;
+    --fg-ev: #4A3D17;        --fg-ev-ln: #E2B266;
+    --fg-txt: #C9D2E0;
+  }
+}
+
+/* ---------- ページ内の項目（上部に固定）。どれも同じ色にする ---------- */
 .pg-jump {
   position: sticky; top: 0; z-index: 20;
   background: var(--surface);
@@ -27,164 +87,289 @@
   border-bottom: 3px solid transparent;
 }
 .pg-jump a:hover { color: var(--ink); border-bottom-color: var(--line); }
-.pg-jump a.is-sos { color: var(--red); font-weight: 700; }
-
-/* ---------- 必ず守ってほしい3つ ---------- */
-.must3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: m; }
-.must3 li {
-  counter-increment: m;
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--navy);
-  border-radius: var(--radius-s);
-  padding: 14px 16px 14px 58px;
-}
-.must3 li::before {
-  content: counter(m);
-  position: absolute; left: 16px; top: 15px;
-  width: 30px; height: 30px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--brand); color: #fff;
-  font-weight: 700; font-size: .9375rem;
-}
-.must3 strong { display: block; font-size: 1.125rem; line-height: 1.5; }
-.must3 span { display: block; margin-top: 4px; font-size: .9375rem; color: var(--muted); }
-/* 着替えがいちばん目立つように（観客席での着替えを注意されたことがあるため） */
-.must3 .must-top { border: 2px solid var(--red); border-left-width: 6px; padding-top: 18px; padding-bottom: 18px; }
-.must3 .must-top::before { background: var(--red); top: 19px; }
-.must3 .must-top strong { font-size: 1.3125rem; color: var(--red); }
-.must3 .must-top span { color: var(--ink); }
-
-/* ---------- 利用日 ---------- */
-.days { display: grid; gap: 12px; }
-.day {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--navy);
-  border-radius: var(--radius-s);
-  padding: 12px 16px 6px;
-}
-.day.is-sample { border-top-style: dashed; }
-.day-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 0 0 4px !important; }
-.day-year { font-size: .8125rem; font-weight: 500; color: var(--muted); }
-.day-date { font-family: var(--f-display); font-weight: 800; font-size: 1.625rem; color: var(--navy); line-height: 1.3; }
-.badge {
-  align-self: center;
-  font-size: .75rem; font-weight: 700; line-height: 1.6;
-  padding: 0 8px; border-radius: 999px;
-  border: 1px solid var(--gold); color: var(--gold);
-}
-.day-spec { margin: 0; }
-.day-spec > div { display: grid; grid-template-columns: 6.5em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
-.day-spec dt { font-size: .875rem; font-weight: 700; color: var(--muted); padding-top: 1px; }
-.day-spec dd { margin: 0; }
-.day-locker dd { font-weight: 700; }
-.day-schools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
-.day-schools li { font-size: .875rem; padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
-.days-empty { margin: 0; padding: 14px 16px; border: 1px dashed var(--line); border-radius: var(--radius-s); color: var(--muted); }
+.pg section { scroll-margin-top: 56px; }
 
 /* 【要確認】：決まっていないことは赤字で残す */
 .tbc { color: var(--red); font-weight: 700; }
-.pg-error { margin: 0; padding: 12px 14px; border-left: 3px solid var(--red); background: var(--surface); }
 
-/* ---------- 当日の流れ・緊急時の手順 ---------- */
-.pg-steps > li { padding-bottom: 14px; }
-.pg-steps > li:last-child { padding-bottom: 0; }
-.pg-steps > li > p { margin: 0; padding-top: 1px; }
-.pg-steps > li h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.pg-steps > li h3 + p { padding-top: 0; }
-.tag {
-  font-size: .75rem; font-weight: 700; line-height: 1.7;
-  padding: 0 8px; border-radius: 999px;
-  background: var(--pool); color: var(--navy);
+/* ---------- 文字の大きさと改行 ----------
+   スマホ：本文 16px。PC（900px 以上）：本文 17px、行の長さを少し広く。
+   改行は、句の途中で折り返さない（keep-all）。折り返してよい位置は <wbr>（元の文の「|」）と句読点。
+   どこにも入らない長い語だけ、はみ出さないように折る（overflow-wrap: anywhere） */
+.pg main, .pg .doc-header, .pg footer {
+  word-break: keep-all; overflow-wrap: anywhere; line-break: strict;
 }
-.tag:first-of-type { margin-left: 4px; }
+.pg h2, .pg h3, .pg .fig-cap, .pg .pillar-head { text-wrap: balance; }
+.pg p, .pg li, .pg dd { text-wrap: pretty; }
+.pg .panel h2 { font-size: 1.375rem; }
+.pg .panel h3 { font-size: 1.125rem; }
+.pg .small, .pg .pg-note, .pg .fig-note, .pg .legend { font-size: .875rem; }
+@media (min-width: 900px) {
+  html:has(body.pg) { font-size: 106.25%; }
+  .pg { --measure: 44rem; }
+  .pg body, body.pg { font-size: 1rem; line-height: 1.9; }
+  .pg .panel h2 { font-size: 1.625rem; }
+  .pg .panel h3 { font-size: 1.1875rem; }
+}
 
-/* ---------- 施設利用ルール ---------- */
-.pg-rules { margin: 0; border-top: 1px solid var(--line); }
-.pg-rules > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.pg-rules dt { font-weight: 700; color: var(--navy); }
-.pg-rules dt small { display: block; font-size: .75rem; color: var(--red); }
-.pg-rules dd { margin: 0; }
-.pg-rules .rule-top { background: var(--surface); border-left: 4px solid var(--red); padding-left: 12px; padding-right: 12px; }
-.pg-rules .rule-top dt { color: var(--red); }
-.pg-rules .rule-top dd { font-weight: 700; }
+/* ---------- 読む人を選ぶ ---------- */
+.who-lead { margin: 22px 0 8px; font-size: .9375rem; color: var(--muted); }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.who-card {
+  display: grid; gap: 2px; text-decoration: none;
+  background: var(--pc-bg); border: 1px solid var(--line); border-top: 5px solid var(--pc);
+  border-radius: var(--radius-m); padding: 12px 14px 12px;
+  position: relative;
+}
+.who-card::after {
+  content: ''; position: absolute; right: 14px; bottom: 16px;
+  width: 8px; height: 8px; border-right: 2px solid var(--pc); border-bottom: 2px solid var(--pc); transform: rotate(45deg);
+}
+.who-name { font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--ink); padding-right: 14px; }
+.who-sub { font-size: .8125rem; color: var(--muted); }
+.lead-s { margin: 0 0 4px; }
 
-/* ---------- 緊急時 ---------- */
-#emergency .hotlines strong { font-size: 1rem; }
-#emergency h3 { margin-top: 20px; }
+/* ---------- 読む人ごとの流れ（来てから帰るまで） ---------- */
+.reader h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.reader-tag {
+  font-family: var(--f-body); font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+  color: #fff; background: var(--pc); border-radius: 4px; padding: 2px 8px; order: -1;
+}
+.pg-flow { list-style: none; margin: 16px 0 0; padding: 0; }
+.pg-flow > li {
+  position: relative;
+  padding: 0 0 26px 30px;
+  border-left: 3px solid var(--pc-line, var(--line));
+  margin-left: 9px;
+}
+.pg-flow > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.pg-flow > li::before {
+  content: ''; position: absolute; left: -11px; top: 3px;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--surface); border: 4px solid var(--pc);
+}
+.flow-tag {
+  display: inline-block; margin: 0 0 2px;
+  font-size: .8125rem; font-weight: 700; letter-spacing: .06em; color: var(--pc);
+}
+.pg-flow h3 { margin: 0 0 6px !important; font-size: 1.1875rem !important; line-height: 1.5; }
+.pg-flow p { margin: 0 0 .6em; }
+.pg-flow p:last-child { margin-bottom: 0; }
+.rules { margin: 6px 0 8px; padding-left: 1.15em; }
+.rules li { margin: 4px 0; }
+.rules li::marker { color: var(--pc); }
+.pg-note { margin: 6px 0 0 !important; color: var(--muted); }
+.dos { margin: 6px 0 4px; display: grid; gap: 8px; }
+@media (min-width: 560px) { .dos { grid-template-columns: 1fr 1fr; } }
+.dos > div { border-radius: var(--radius-s); padding: 10px 12px; border: 1px solid var(--line); background: var(--surface); }
+.dos dt { font-size: .8125rem; font-weight: 700; margin-bottom: 2px; }
+.dos .do dt { color: var(--pl-w); }
+.dos .dont dt { color: var(--red); }
+.dos dd { margin: 0; }
+.dos ul { margin: 0; padding-left: 1.1em; }
+.dos li { margin: 2px 0; }
+.pg-fig.in-flow { margin-top: 14px; }
+@media (max-width: 599px) { .pg-fig.in-flow { margin-left: -42px; } }
+.pl-g { --pc: var(--pl-g); --pc-bg: var(--pl-g-bg); }
+.pl-c { --pc: var(--pl-c); --pc-bg: var(--pl-c-bg); }
+.pl-p { --pc: var(--pl-p); --pc-bg: var(--pl-p-bg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .reader-tag { color: #0C1424; }
+}
 
-/* ---------- 概要と運営体制 ---------- */
-.pg-spec > div { grid-template-columns: 7em 1fr; }
-.pg-spec dt { font-size: .9375rem; }
-.pg-roles { margin: 0; border-top: 1px solid var(--line); }
-.pg-roles > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.pg-roles dt { font-weight: 700; font-size: .9375rem; color: var(--navy); }
-.pg-roles dd { margin: 0; }
-.pg-roles dd small { display: block; color: var(--muted); }
-.pg-roles a { color: var(--navy); font-weight: 700; }
-.pg-after { margin-top: 12px; font-size: .9375rem; }
+/* ---------- これだけは（2本の柱） ---------- */
+.pillars { display: grid; gap: 10px; }
+@media (min-width: 560px) { .pillars { grid-template-columns: 1fr 1fr; } }
+.pillar {
+  position: relative;
+  background: var(--brand); color: #fff;
+  border-radius: var(--radius-m);
+  padding: 18px 18px 16px 64px;
+  overflow: hidden;
+}
+.pillar::after {   /* コースロープの名残り（飾り） */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 14px, #fff 14px 20px);
+  opacity: .9;
+}
+.pillar-no {
+  position: absolute; left: 16px; top: 16px; margin: 0;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fff; color: var(--brand);
+  font-weight: 700; font-size: 1.0625rem;
+}
+.pillar-head { margin: 0 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 1.375rem; line-height: 1.4; }
+.pillar-head em { font-style: normal; color: var(--gold-soft); }
+.pillar-body { margin: 0; font-size: .9375rem; color: #DCE3F0; }
+
+/* ---------- 図 ---------- */
+.pg-fig { margin: 16px 0 0; min-width: 0; }
+.fig-pair > * { min-width: 0; }
+.fig-cap { display: flex; align-items: baseline; gap: 8px; font-weight: 700; margin: 0 0 6px; line-height: 1.5; }
+.fig-no {
+  flex: none;
+  font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+  color: #fff; background: var(--brand); border-radius: 4px; padding: 1px 7px;
+}
+.fig-scroll, .fig-box {
+  background: var(--fg-bg);
+  border: 1px solid var(--line); border-radius: var(--radius-m);
+}
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig-scroll svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.fig-scroll svg.wide { min-width: 500px; }
+.fig-box svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.fig-hint { margin: 4px 0 0; font-size: .75rem; color: var(--muted); }
+@media (min-width: 640px) { .fig-hint { display: none; } }
+.fig-note { margin: 6px 0 0; font-size: .875rem; color: var(--muted); }
+.fig-pair { display: grid; gap: 4px; }
+
+.legend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: .875rem; line-height: 1.6; }
+.legend li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; }
+.legend b { margin-right: 4px; }
+.sw { height: 0; margin-top: .8em; border-top: 4px solid; }
+.sw-g { border-color: var(--pl-g); }
+.sw-c { border-color: var(--pl-c); border-top-style: dashed; }
+.sw-p { border-color: var(--pl-p); }
+.sw-dot { border-top-style: dotted; }
+
+/* 図の中身（SVG） */
+.pg-fig svg text { font-family: var(--f-body); }
+.iso .tp, .iso .s1, .iso .s2 { stroke: rgba(30, 40, 60, .35); stroke-width: .6; stroke-linejoin: round; }
+.iso .sh { fill: var(--fg-shadow); }
+.iso .hall { fill: var(--fg-hall); stroke: var(--fg-hall-ln); stroke-width: .8; }
+.iso .slab.tp { fill: var(--fg-slab); } .iso .slab.s1 { fill: var(--fg-slab-s1); } .iso .slab.s2 { fill: var(--fg-slab-s2); }
+.iso .rim { fill: var(--fg-rim); }
+.iso .water, .plan .water { fill: url(#g-water); }
+.pg-fig .w1 { stop-color: var(--fg-w1); } .pg-fig .w2 { stop-color: var(--fg-w2); }
+.iso .rope1 { fill: none; stroke: var(--fg-rope1); stroke-width: 1.2; opacity: .8; }
+.iso .rope2 { fill: none; stroke: var(--fg-rope2); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.iso .goal { fill: none; stroke: var(--fg-goal); stroke-width: 1.6; }
+.iso .net { fill: rgba(255,255,255,.18); stroke: var(--fg-goal); stroke-width: .6; }
+.iso .stand.tp { fill: var(--fg-stand); } .iso .stand.s1 { fill: var(--fg-stand-s1); } .iso .stand.s2 { fill: var(--fg-stand-s2); }
+.iso .mezz.tp, .iso .land.tp { fill: var(--fg-mezz); }
+.iso .mezz.s1, .iso .land.s1 { fill: var(--fg-mezz-s1); }
+.iso .mezz.s2, .iso .land.s2 { fill: var(--fg-mezz-s2); }
+.iso .lock.tp { fill: var(--fg-lock); } .iso .lock.s1 { fill: var(--fg-lock-s1); } .iso .lock.s2 { fill: var(--fg-lock-s2); }
+.iso .part { fill: none; stroke: var(--fg-lock-s1); stroke-width: 1.4; }
+.iso .tread.tp { fill: var(--fg-tread); } .iso .tread.s1, .iso .tread.s2 { fill: var(--fg-tread-s); }
+.iso .stringer { fill: none; stroke: var(--fg-tread-s); stroke-width: 2; }
+.iso .wall { fill: var(--fg-wall); }
+.iso .rail { fill: none; stroke: var(--fg-rail); stroke-width: 1.3; }
+.iso .post { fill: none; stroke: var(--fg-rail); stroke-width: .7; }
+.iso .door, .plan .door { fill: var(--fg-door); }
+
+.plan .bldg { fill: var(--fg-pass); stroke: var(--fg-room-ln); stroke-width: 1.5; }
+.plan .room { fill: var(--fg-room); stroke: var(--fg-room-ln); stroke-width: 1; }
+.plan .core { fill: var(--fg-core); }
+.plan .void { fill: none; stroke: var(--fg-room-ln); stroke-dasharray: 4 3; }
+.plan .poolarea { fill: url(#p-hatch); stroke: var(--fg-room-ln); }
+.plan .hatch { stroke: var(--fg-w1); stroke-width: 2; }
+.plan .standarea { fill: var(--fg-stand); opacity: .9; }
+.plan .pass { fill: var(--fg-pass); stroke: var(--fg-room-ln); stroke-width: 1; }
+.plan .lock { fill: var(--fg-lock); stroke: var(--fg-room-ln); stroke-width: 1; }
+.plan .deckp { fill: var(--fg-slab); }
+.plan .lane { stroke: var(--fg-rope1); stroke-width: 1; stroke-dasharray: 3 4; opacity: .8; }
+.plan .ev { fill: var(--fg-ev); stroke: var(--fg-ev-ln); stroke-width: 2; }
+.plan .evt { fill: var(--ink); font-size: 13.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.plan .rn { fill: var(--fg-txt); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; }
+.plan .rn.sm { font-size: 11px; }
+.plan .rn.dk { font-weight: 700; fill: var(--ink); }
+.plan .vt { writing-mode: vertical-rl; }
+.plan .ent { fill: none; stroke: var(--pl-p); stroke-width: 2.5; }
+
+.pg-fig .pill rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.pg-fig .pill text { fill: var(--ink); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.pg-fig .pill text.sub { fill: var(--muted); font-weight: 500; }
+.pg-fig .pill.g rect { stroke: var(--pl-g); stroke-width: 2; }
+.pg-fig .pill.c rect { stroke: var(--pl-c); stroke-width: 2; }
+.pg-fig .pill.p rect { stroke: var(--pl-p); stroke-width: 2; }
+.pg-fig .pill.w rect { fill: rgba(255,255,255,.85); stroke: none; }
+.pg-fig .pill.w text { fill: #0F2A5C; }
+.pg-fig .pill.n rect { stroke: var(--line); }
+.pg-fig .pill.n text { font-weight: 500; fill: var(--fg-txt); }
+.pg-fig .num circle { fill: var(--brand); stroke: #fff; stroke-width: 2; }
+.pg-fig .num text { fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+.pg-fig .rt { fill: none; stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }
+.pg-fig .rt.p { stroke: var(--pl-p); }
+.pg-fig .rt.g { stroke: var(--pl-g); }
+.pg-fig .rt.c { stroke: var(--pl-c); stroke-dasharray: 8 5; }
+.pg-fig .rt.dot { stroke-dasharray: 1 6; stroke-width: 4; }
+.pg-fig .ah.p { fill: var(--pl-p); } .pg-fig .ah.g { fill: var(--pl-g); } .pg-fig .ah.c { fill: var(--pl-c); }
+
+/* ---------- けが・体調不良のとき ---------- */
+.sos-lead { margin: 0 0 10px; font-weight: 700; font-size: 1.125rem; color: var(--red); }
+.sos-steps { margin: 0 0 14px; padding-left: 1.4em; }
+.sos-steps li { margin: 4px 0; }
+.sos-steps li::marker { font-weight: 700; color: var(--red); }
+#sos .hotlines { margin-bottom: 10px; }
+#sos .hotlines strong { font-size: 1rem; }
 
 /* ---------- フッター ---------- */
 .pg-footer p { margin: 0 0 12px; }
 .pg-footer .btn { border: 0; cursor: pointer; font-family: inherit; }
 .pg-url { word-break: break-all; }
 
-/* ---------- 主催者用：案内メールの下書き ---------- */
-.mail-form label { display: block; font-weight: 700; margin: 18px 0 6px; }
-.mail-form select, .mail-form input, .mail-form textarea {
-  width: 100%;
-  font: inherit; font-size: 1rem; line-height: 1.7;
-  color: var(--ink); background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius-s);
-  padding: 10px 12px;
-}
-.mail-form textarea { min-height: 28em; resize: vertical; }
-.mail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
-.mail-actions .btn { border: 0; cursor: pointer; font-family: inherit; }
-.btn.btn-sub { background: var(--surface); color: var(--navy); border: 1px solid var(--line) !important; }
-.copied { align-self: center; font-size: .875rem; color: var(--muted); }
-.pg-warn { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--red); background: var(--surface); }
-.pg-warn p { margin: 0; }
-
-@media (min-width: 560px) {
-  .must3 strong { font-size: 1.1875rem; }
-  .must3 .must-top strong { font-size: 1.4375rem; }
-}
-
 /* ==========================================================================
    印刷・PDF（体育研究所に紙で出すとき）
-   明るい色のまま、A4縦。カードや手順の途中でページが切れないようにする。
+   明るい色のまま、A4縦。カードの途中でページが切れないようにする。
    ========================================================================== */
 @media print {
-  @page { size: A4 portrait; margin: 14mm 14mm 16mm; }
+  @page { size: A4 portrait; margin: 12mm 12mm 14mm; }
 
-  /* 暗い画面の端末から印刷しても、明るい色で出す */
   :root:not([data-theme="light"]) .theme-doc, .theme-doc {
     --paper: #FFFFFF; --surface: #FFFFFF; --pool: #EEF2F7;
     --ink: #000000; --muted: #444B57; --line: #BFC7D3;
     --navy: #0F2A5C; --red: #B4182D; --gold: #8F7130;
+    --pl-g: #C98A2E; --pl-g-bg: #FFFFFF; --pl-c: #B4182D; --pl-c-bg: #FFFFFF;
+    --pl-p: #0F2A5C; --pl-p-bg: #FFFFFF; --pl-w: #2E6DA4; --pl-w-bg: #FFFFFF;
+    --fg-bg: #FFFFFF; --fg-hall: #EEF1F5; --fg-hall-ln: #AEB8C7;
+    --fg-slab: #DCE5F0; --fg-slab-s1: #B9C6D6; --fg-slab-s2: #C6D2E0; --fg-rim: #FFFFFF;
+    --fg-w1: #9CC0E6; --fg-w2: #5E8FC9; --fg-rope1: #FFFFFF; --fg-rope2: #C8303F; --fg-goal: #FFFFFF;
+    --fg-stand: #E4CF92; --fg-stand-s1: #C5AC66; --fg-stand-s2: #D4BD7B;
+    --fg-mezz: #EDBDB6; --fg-mezz-s1: #C98F87; --fg-mezz-s2: #DBA59D;
+    --fg-lock: #E3E8F0; --fg-lock-s1: #B8C2D1; --fg-lock-s2: #C9D1DD;
+    --fg-tread: #7E8BA0; --fg-tread-s: #556176; --fg-wall: #CBD3DE; --fg-rail: #3D4A60;
+    --fg-door: #0F2A5C; --fg-shadow: rgba(15,42,92,.10);
+    --fg-room: #FFFFFF; --fg-room-ln: #A9B4C4; --fg-core: #9AA4B3; --fg-pass: #F1F4F8;
+    --fg-ev: #FFE9A8; --fg-ev-ln: #C98A2E; --fg-txt: #3E4757;
   }
-  body { font-size: 10.5pt; line-height: 1.7; background: #fff; }
+  body { font-size: 10pt; line-height: 1.65; background: #fff; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .pg-jump, .no-print { display: none !important; }
   .doc-header { padding: 0 0 8px; border-bottom: 2px solid #000; background: none; color: #000; }
   .doc-club, .doc-lead, .doc-meta { color: #000 !important; }
   .doc-title { font-size: 20pt; }
   .doc-title br { display: none; }
+  .lane-rope { display: none; }
   .doc-main { padding: 0 0 8px; max-width: none; }
   /* 部のサイトの印刷設定はタブごとに改ページする。このページは続けて流す */
   .panel { padding-top: 10px; break-before: auto !important; page-break-before: auto !important; }
-  .panel > section + section { margin-top: 18px; }
-  .panel h2 { font-size: 14pt; margin-bottom: 8px; padding-bottom: 4px; break-after: avoid; }
+  .panel h2 { font-size: 13pt; margin-bottom: 6px; padding-bottom: 3px; break-after: avoid; }
   .panel h3 { break-after: avoid; }
 
-  .must3 li, .day, .steps > li, .pg-rules > div, .hotlines li, .pg-roles > div, .spec > div, .note { break-inside: avoid; }
+  .pillar { background: none; color: #000; border: 2px solid var(--navy); }
+  .pillar::after { display: none; }
+  .pillar-no { background: var(--navy); color: #fff; }
+  .pillar-head em { color: var(--red); }
+  .pillar-body { color: #000; }
+  .who, .who-lead { display: none; }
+  .pg-flow > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-  /* 背景色は印刷されないことが多いので、丸数字は線と黒い字にする */
-  .must3 li::before, .steps > li::before { background: none !important; color: #000 !important; border: 1.5px solid #000; }
-  .must3 .must-top::before { border-color: var(--red); color: var(--red) !important; }
+  .fig-scroll { overflow: visible; }
+  .fig-scroll svg, .fig-scroll svg.wide { min-width: 0; }
+  .fig-pair { grid-template-columns: 1fr 1.4fr; gap: 12px; align-items: start; }
+  .pg-fig, .pg-flow > li, .dos > div, .hotlines li, .sos-steps { break-inside: avoid; }
+  .fig-scroll svg.iso { max-height: 105mm; }
+  .fig-box svg { max-height: 120mm; }
+  .pg-fig { margin-top: 8px; }
+  .pillar { padding: 10px 12px 10px 52px; }
+  .pillar-no { left: 12px; top: 10px; width: 28px; height: 28px; }
+  .pillar-head { font-size: 14pt; }
+
   .hot-primary { background: none !important; color: #000; border: 2px solid var(--red) !important; }
   .hot-primary .hot-label { color: #000 !important; }
   .hot-primary .hot-num a { color: var(--red) !important; font-size: 1.5rem; }
