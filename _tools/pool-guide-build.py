@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""合同練習 会場利用ガイド（/pool-guide/）の図を作り、index.html に書き込む。
+"""合同練習 会場利用ガイド（/pool-guide/）を組み立てる。
 
-  python3 _tools/pool-guide-figs.py
+  python3 _tools/pool-guide-build.py
 
-index.html の <!-- fig:A --> … <!-- /fig:A --> の間（B・C も同じ）を、ここで作った SVG で置き換える。
+元の文は _tools/pool-guide.src.html。ここから pool-guide/index.html を作る（index.html は直接直さない）。
+  ・文の中の「|」は、改行してよい位置。<wbr> にする（ページは word-break: keep-all なので、
+    句の途中では折り返さない。気持ちのいい位置でだけ改行させるため。2026-12-08 相澤）
+  ・<!-- fig:A --> … <!-- /fig:A -->（B・C も同じ）の間に、ここで作った図（SVG）を入れる
 色は pool-guide/guide.css の --fg-* で決める（暗い画面・印刷でも読めるように、SVG には色を書かない）。
 _tools/ は Jekyll が公開しないフォルダ。
 
@@ -17,6 +20,7 @@ _tools/ は Jekyll が公開しないフォルダ。
 import math, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / '_tools' / 'pool-guide.src.html'
 HTML = ROOT / 'pool-guide' / 'index.html'
 
 # ---------------------------------------------------------------- 共通
@@ -38,7 +42,8 @@ def pill(x, y, s, cls='', fs=15, sub=None):
     return out + '</g>'
 
 def num(x, y, n, r=12):
-    return f'<g class="num"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r}"/><text x="{x:.1f}" y="{y + 0.5:.1f}">{n}</text></g>'
+    return (f'<g class="num"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r}"/>'
+            f'<text x="{x:.1f}" y="{y + 0.5:.1f}" style="font-size:{r * 1.05:.1f}px">{n}</text></g>')
 
 def defs():
     m = ''.join(
@@ -150,19 +155,19 @@ def fig_a():
     body = ''.join(g)
     lab = []
     def at(p, dx=0, dy=0): x, y = P(*p); return x + dx, y + dy
-    x, y = at((40, -12, 10)); lab.append(pill(x, y, '1F 館内', 'n', 14))
-    x, y = at((44, -4, 9)); lab.append(pill(x, y, '観客席（1F）', 'g', 16, '保護者・関係者'))
-    x, y = at((40, 2, 4), 10, 26); lab.append(pill(x, y, '中二階', 'c', 16, '撮影する人だけ'))
-    x, y = at((30, 18, 0)); lab.append(pill(x, y, 'プール（50m）', 'w', 17))
-    x, y = at((46, 31, 0), 0, 6); lab.append(pill(x, y, 'プールサイド（B1）', 'p', 15, '選手・審判・引率者'))
-    x, y = at((-7, 3, 0.9)); lab.append(pill(x, y, '更衣室（B1）', 'p', 15))
-    x, y = at((0, 6, 4), -44, -10); lab.append(pill(x, y, '踊り場', 'n', 13))
-    x, y = at((1.5, 20, 1.5), -34, 22); lab.append(pill(x, y, '階段', 'n', 13))
-    x, y = at((58.5, 20, 1.5), 30, 10); lab.append(pill(x, y, '階段', 'n', 13))
-    x, y = at((-20, 13, 0), -6, 22); lab.append(pill(x, y, 'EV・階段から', 'n', 13))
-    x, y = at((-13, 13, 0), -2, -26); lab.append(num(x, y, '1'))
-    x, y = at((-0.6, 9.5, 0), -4, -30); lab.append(num(x, y, '4'))
-    x, y = at((30, -7, 12), 0, -14); lab.append(num(x, y, '8'))
+    x, y = at((40, -12, 10)); lab.append(pill(x, y, '1F 館内', 'n', 17))
+    x, y = at((44, -4, 9)); lab.append(pill(x, y, '観客席（1F）', 'g', 20, '保護者・関係者'))
+    x, y = at((40, 2, 4), 10, 30); lab.append(pill(x, y, '中二階', 'c', 20, '撮影する人だけ'))
+    x, y = at((30, 18, 0)); lab.append(pill(x, y, 'プール（50m）', 'w', 21))
+    x, y = at((46, 31, 0), 0, 6); lab.append(pill(x, y, 'プールサイド（B1）', 'p', 18, '選手・審判・引率者'))
+    x, y = at((-7, 3, 0.9)); lab.append(pill(x, y, '更衣室（B1）', 'p', 19))
+    x, y = at((0, 6, 4), -44, -10); lab.append(pill(x, y, '踊り場', 'n', 16))
+    x, y = at((1.5, 20, 1.5), -34, 22); lab.append(pill(x, y, '階段', 'n', 16))
+    x, y = at((58.5, 20, 1.5), 30, 10); lab.append(pill(x, y, '階段', 'n', 16))
+    x, y = at((-20, 13, 0), -6, 22); lab.append(pill(x, y, 'EV・階段から', 'n', 16))
+    x, y = at((-13, 13, 0), -2, -26); lab.append(num(x, y, '1', 15))
+    x, y = at((-0.6, 9.5, 0), -4, -30); lab.append(num(x, y, '4', 15))
+    x, y = at((30, -7, 12), 0, -14); lab.append(num(x, y, '8', 15))
     xs = [a for a, b in BB]; ys = [b for a, b in BB]
     vb = f'{min(xs) - 20:.0f} {min(ys) - 30:.0f} {max(xs) - min(xs) + 40:.0f} {max(ys) - min(ys) + 74:.0f}'
     title = ('会場の鳥観図。プールの長い辺に1Fの観客席が向き合い、その下に中二階がある。'
@@ -176,7 +181,7 @@ def fig_b():
     o = []
     o.append('<polygon class="bldg" points="60,135 98,135 110,114 170,114 182,135 272,135 272,258 306,258 306,520 250,520 250,626 60,626"/>')
     rooms = [  # x, y, w, h, 名前
-        (98, 140, 56, 42, 'ローソン'), (158, 140, 30, 42, "TULLY'S"), (192, 140, 78, 114, 'ウェルネス'),
+        (98, 140, 56, 42, 'ローソン'), (158, 140, 30, 42, ''), (192, 140, 78, 114, 'ウェルネス'),
         (62, 208, 62, 72, 'HUB'), (94, 296, 30, 36, ''), (166, 294, 24, 42, ''),
         (62, 415, 68, 116, ''), (166, 410, 24, 34, ''), (156, 498, 92, 126, '保育園'),
         (100, 566, 54, 58, ''),
@@ -200,10 +205,10 @@ def fig_b():
     # 入口
     o.append('<polyline class="ent" points="140,84 140,110" marker-end="url(#ah-p)"/>')
     o.append('<polyline class="ent" points="22,560 54,560" marker-end="url(#ah-p)"/>')
-    lab = [pill(140, 72, 'メインエントランス', 'n', 12), pill(24, 594, 'サブエントランス', 'n', 12)]
-    lab.append(pill(258, 474, '観客席扉⑧', 'g', 12, '保護者・関係者'))
+    lab = [pill(140, 72, 'メインエントランス', 'n', 13.5), pill(24, 594, 'サブエントランス', 'n', 13.5)]
+    lab.append(pill(258, 474, '観客席扉⑧', 'g', 13.5, '保護者・関係者'))
     o.append('<polyline class="rt g" points="254,458 236,442 214,438" marker-end="url(#ah-g)"/>')
-    lab.append(pill(158, 520, '選手・引率者は', 'p', 12, 'ここから B1 へ'))
+    lab.append(pill(158, 520, '選手・引率者は', 'p', 13.5, 'ここから B1 へ'))
     o.append(num(200, 438, '8', 10))
     title = ('協生館1Fの略図。上にメインエントランス、左下にサブエントランス。'
              '保護者・関係者はプールの上にある観客席へ、観客席扉8から入る。'
@@ -235,23 +240,28 @@ def fig_c():
     o.append('<polyline class="rt p dot" points="504,306 600,306 600,160 384,160" marker-end="url(#ah-p)"/>')
     o.append(num(318, 300, '1', 11) + num(504, 290, '2', 11) + num(600, 290, '3', 11) +
              num(504, 176, '4', 11) + num(600, 176, '5', 11))
-    o.append(pill(255, 120, 'プール（50m）', 'w', 15))
+    o.append(pill(255, 120, 'プール（50m）', 'w', 17))
     o.append('<text class="rn vt" x="369" y="126">プールサイド</text>')
     title = ('B1の略図。EV・階段から体育施設入口1を通って廊下2へ。男子は2から更衣室、シャワー、4を通り、'
              '女子は3から更衣室、シャワー、5を通る。どちらも通路に出て、プールサイドへ。')
-    return (f'<svg class="plan wide" viewBox="140 30 566 400" role="img" aria-labelledby="fc-t"><title id="fc-t">{title}</title>'
+    return (f'<svg class="plan wide" viewBox="196 30 510 400" role="img" aria-labelledby="fc-t"><title id="fc-t">{title}</title>'
             f'{defs()}{"".join(o)}</svg>')
 
 # ---------------------------------------------------------------- 書き込み
 def main():
-    html = HTML.read_text(encoding='utf-8')
+    html = SRC.read_text(encoding='utf-8')
+    # 「|」→ <wbr>。タグの中（属性）とコメントには使わない約束なので、見つけたら止める
+    for part in re.findall(r'<!--.*?-->|<[^>]*>', html, re.S):
+        if '|' in part:
+            raise SystemExit('タグかコメントの中に「|」があります: ' + part[:60])
+    html = html.replace('|', '<wbr>')
     for key, svg in (('A', fig_a()), ('B', fig_b()), ('C', fig_c())):
         pat = re.compile(r'(<!-- fig:%s -->).*?(<!-- /fig:%s -->)' % (key, key), re.S)
         if not pat.search(html):
-            raise SystemExit(f'index.html に <!-- fig:{key} --> がありません')
+            raise SystemExit(f'<!-- fig:{key} --> がありません')
         html = pat.sub(lambda m: m.group(1) + svg + m.group(2), html)
     HTML.write_text(html, encoding='utf-8')
-    print('図を書き込みました:', HTML)
+    print('作りました:', HTML)
 
 if __name__ == '__main__':
     main()

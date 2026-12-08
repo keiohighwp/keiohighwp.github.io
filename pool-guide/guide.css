@@ -88,10 +88,94 @@
 }
 .pg-jump a:hover { color: var(--ink); border-bottom-color: var(--line); }
 .pg section { scroll-margin-top: 56px; }
-.place { scroll-margin-top: 56px; }
 
 /* 【要確認】：決まっていないことは赤字で残す */
 .tbc { color: var(--red); font-weight: 700; }
+
+/* ---------- 文字の大きさと改行 ----------
+   スマホ：本文 16px。PC（900px 以上）：本文 17px、行の長さを少し広く。
+   改行は、句の途中で折り返さない（keep-all）。折り返してよい位置は <wbr>（元の文の「|」）と句読点。
+   どこにも入らない長い語だけ、はみ出さないように折る（overflow-wrap: anywhere） */
+.pg main, .pg .doc-header, .pg footer {
+  word-break: keep-all; overflow-wrap: anywhere; line-break: strict;
+}
+.pg h2, .pg h3, .pg .fig-cap, .pg .pillar-head { text-wrap: balance; }
+.pg p, .pg li, .pg dd { text-wrap: pretty; }
+.pg .panel h2 { font-size: 1.375rem; }
+.pg .panel h3 { font-size: 1.125rem; }
+.pg .small, .pg .pg-note, .pg .fig-note, .pg .legend { font-size: .875rem; }
+@media (min-width: 900px) {
+  html:has(body.pg) { font-size: 106.25%; }
+  .pg { --measure: 44rem; }
+  .pg body, body.pg { font-size: 1rem; line-height: 1.9; }
+  .pg .panel h2 { font-size: 1.625rem; }
+  .pg .panel h3 { font-size: 1.1875rem; }
+}
+
+/* ---------- 読む人を選ぶ ---------- */
+.who-lead { margin: 22px 0 8px; font-size: .9375rem; color: var(--muted); }
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.who-card {
+  display: grid; gap: 2px; text-decoration: none;
+  background: var(--pc-bg); border: 1px solid var(--line); border-top: 5px solid var(--pc);
+  border-radius: var(--radius-m); padding: 12px 14px 12px;
+  position: relative;
+}
+.who-card::after {
+  content: ''; position: absolute; right: 14px; bottom: 16px;
+  width: 8px; height: 8px; border-right: 2px solid var(--pc); border-bottom: 2px solid var(--pc); transform: rotate(45deg);
+}
+.who-name { font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--ink); padding-right: 14px; }
+.who-sub { font-size: .8125rem; color: var(--muted); }
+.lead-s { margin: 0 0 4px; }
+
+/* ---------- 読む人ごとの流れ（来てから帰るまで） ---------- */
+.reader h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.reader-tag {
+  font-family: var(--f-body); font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+  color: #fff; background: var(--pc); border-radius: 4px; padding: 2px 8px; order: -1;
+}
+.pg-flow { list-style: none; margin: 16px 0 0; padding: 0; }
+.pg-flow > li {
+  position: relative;
+  padding: 0 0 26px 30px;
+  border-left: 3px solid var(--pc-line, var(--line));
+  margin-left: 9px;
+}
+.pg-flow > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.pg-flow > li::before {
+  content: ''; position: absolute; left: -11px; top: 3px;
+  width: 19px; height: 19px; border-radius: 50%;
+  background: var(--surface); border: 4px solid var(--pc);
+}
+.flow-tag {
+  display: inline-block; margin: 0 0 2px;
+  font-size: .8125rem; font-weight: 700; letter-spacing: .06em; color: var(--pc);
+}
+.pg-flow h3 { margin: 0 0 6px !important; font-size: 1.1875rem !important; line-height: 1.5; }
+.pg-flow p { margin: 0 0 .6em; }
+.pg-flow p:last-child { margin-bottom: 0; }
+.rules { margin: 6px 0 8px; padding-left: 1.15em; }
+.rules li { margin: 4px 0; }
+.rules li::marker { color: var(--pc); }
+.pg-note { margin: 6px 0 0 !important; color: var(--muted); }
+.dos { margin: 6px 0 4px; display: grid; gap: 8px; }
+@media (min-width: 560px) { .dos { grid-template-columns: 1fr 1fr; } }
+.dos > div { border-radius: var(--radius-s); padding: 10px 12px; border: 1px solid var(--line); background: var(--surface); }
+.dos dt { font-size: .8125rem; font-weight: 700; margin-bottom: 2px; }
+.dos .do dt { color: var(--pl-w); }
+.dos .dont dt { color: var(--red); }
+.dos dd { margin: 0; }
+.dos ul { margin: 0; padding-left: 1.1em; }
+.dos li { margin: 2px 0; }
+.pg-fig.in-flow { margin-top: 14px; }
+@media (max-width: 599px) { .pg-fig.in-flow { margin-left: -42px; } }
+.pl-g { --pc: var(--pl-g); --pc-bg: var(--pl-g-bg); }
+.pl-c { --pc: var(--pl-c); --pc-bg: var(--pl-c-bg); }
+.pl-p { --pc: var(--pl-p); --pc-bg: var(--pl-p-bg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .reader-tag { color: #0C1424; }
+}
 
 /* ---------- これだけは（2本の柱） ---------- */
 .pillars { display: grid; gap: 10px; }
@@ -118,7 +202,6 @@
 .pillar-head { margin: 0 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 1.375rem; line-height: 1.4; }
 .pillar-head em { font-style: normal; color: var(--gold-soft); }
 .pillar-body { margin: 0; font-size: .9375rem; color: #DCE3F0; }
-.pillar-note { margin: 10px 0 0; font-size: .9375rem; color: var(--muted); }
 
 /* ---------- 図 ---------- */
 .pg-fig { margin: 16px 0 0; min-width: 0; }
@@ -134,9 +217,9 @@
   border: 1px solid var(--line); border-radius: var(--radius-m);
 }
 .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.fig-scroll svg { display: block; width: 100%; min-width: 600px; height: auto; }
-.fig-scroll svg.wide { min-width: 520px; }
-.fig-box svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
+.fig-scroll svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.fig-scroll svg.wide { min-width: 500px; }
+.fig-box svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
 .fig-hint { margin: 4px 0 0; font-size: .75rem; color: var(--muted); }
 @media (min-width: 640px) { .fig-hint { display: none; } }
 .fig-note { margin: 6px 0 0; font-size: .875rem; color: var(--muted); }
@@ -189,9 +272,9 @@
 .plan .deckp { fill: var(--fg-slab); }
 .plan .lane { stroke: var(--fg-rope1); stroke-width: 1; stroke-dasharray: 3 4; opacity: .8; }
 .plan .ev { fill: var(--fg-ev); stroke: var(--fg-ev-ln); stroke-width: 2; }
-.plan .evt { fill: var(--ink); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-.plan .rn { fill: var(--fg-txt); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
-.plan .rn.sm { font-size: 9.5px; }
+.plan .evt { fill: var(--ink); font-size: 13.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.plan .rn { fill: var(--fg-txt); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; }
+.plan .rn.sm { font-size: 11px; }
 .plan .rn.dk { font-weight: 700; fill: var(--ink); }
 .plan .vt { writing-mode: vertical-rl; }
 .plan .ent { fill: none; stroke: var(--pl-p); stroke-width: 2.5; }
@@ -207,7 +290,7 @@
 .pg-fig .pill.n rect { stroke: var(--line); }
 .pg-fig .pill.n text { font-weight: 500; fill: var(--fg-txt); }
 .pg-fig .num circle { fill: var(--brand); stroke: #fff; stroke-width: 2; }
-.pg-fig .num text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.pg-fig .num text { fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 
 .pg-fig .rt { fill: none; stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }
 .pg-fig .rt.p { stroke: var(--pl-p); }
@@ -215,41 +298,6 @@
 .pg-fig .rt.c { stroke: var(--pl-c); stroke-dasharray: 8 5; }
 .pg-fig .rt.dot { stroke-dasharray: 1 6; stroke-width: 4; }
 .pg-fig .ah.p { fill: var(--pl-p); } .pg-fig .ah.g { fill: var(--pl-g); } .pg-fig .ah.c { fill: var(--pl-c); }
-
-/* ---------- 場所ごと ---------- */
-.place {
-  margin: 14px 0 0;
-  background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius-m);
-  overflow: hidden;
-}
-.place-head { padding: 12px 16px 10px; border-left: 6px solid var(--pc); background: var(--pc-bg); }
-.place h3 { margin: 0 !important; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; color: var(--ink); }
-.place h3 small { font-family: var(--f-body); font-weight: 700; font-size: .75rem; color: #fff; background: var(--pc); border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 3px; }
-.place-who { margin: 2px 0 0; font-size: .9375rem; }
-.place-who b { color: var(--pc); }
-.place-dl { margin: 0; padding: 4px 16px 8px; }
-.place-dl > div { display: grid; grid-template-columns: 5.5em 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.place-dl > div:last-child { border-bottom: 0; }
-.place-dl dt { font-weight: 700; font-size: .875rem; color: var(--muted); padding-top: 1px; }
-.place-dl dd { margin: 0; }
-.place-dl ul { margin: 0; padding-left: 1.1em; }
-.place-dl li { margin: 2px 0; }
-.place-dl li::marker { color: var(--pc); }
-.place-foot { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
-.pl-g { --pc: var(--pl-g); --pc-bg: var(--pl-g-bg); }
-.pl-c { --pc: var(--pl-c); --pc-bg: var(--pl-c-bg); }
-.pl-p { --pc: var(--pl-p); --pc-bg: var(--pl-p-bg); }
-.pl-w { --pc: var(--pl-w); --pc-bg: var(--pl-w-bg); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .place h3 small { color: #0C1424; }
-}
-
-/* ---------- どこでも ---------- */
-.pg-rules { margin: 0; border-top: 1px solid var(--line); }
-.pg-rules > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.pg-rules dt { font-weight: 700; color: var(--navy); }
-.pg-rules dd { margin: 0; }
 
 /* ---------- けが・体調不良のとき ---------- */
 .sos-steps { margin: 0 0 14px; padding-left: 1.4em; }
@@ -336,11 +384,14 @@
   .pillar-no { background: var(--navy); color: #fff; }
   .pillar-head em { color: var(--red); }
   .pillar-body { color: #000; }
+  .who, .who-lead { display: none; }
+  #family, #team { break-before: page; }
+  .pg-flow > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .fig-scroll { overflow: visible; }
   .fig-scroll svg, .fig-scroll svg.wide { min-width: 0; }
   .fig-pair { grid-template-columns: 1fr 1.4fr; gap: 12px; align-items: start; }
-  .pg-fig, .place, .pg-rules > div, .hotlines li, .pg-roles > div, .spec > div, .steps > li { break-inside: avoid; }
+  .pg-fig, .pg-flow > li, .dos > div, .hotlines li, .pg-roles > div, .spec > div, .steps > li { break-inside: avoid; }
   .fig-scroll svg.iso { max-height: 105mm; }
   .fig-box svg { max-height: 120mm; }
   .pg-fig { margin-top: 8px; }
