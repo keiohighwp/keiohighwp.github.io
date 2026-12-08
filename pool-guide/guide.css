@@ -4,7 +4,20 @@
    ここには、このページにしかない部品と印刷の設定だけを書く。
    ========================================================================== */
 
-/* ---------- ページ内の項目（上部に固定） ---------- */
+/* 図の色。暗い画面と印刷でも読めるよう、トークンにしておく */
+.theme-doc {
+  --fg-lv1: #D8C083;      /* 観客席 */
+  --fg-lv2: #E8B6AF;      /* 中二階 */
+  --fg-lv3: #B9C9DE;      /* プールサイド */
+  --fg-water: #7FA2CF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-doc {
+    --fg-lv1: #7A6833; --fg-lv2: #7A4441; --fg-lv3: #3B5274; --fg-water: #2F5A8F;
+  }
+}
+
+/* ---------- ページ内の項目（上部に固定）。どれも同じ色にする ---------- */
 .pg-jump {
   position: sticky; top: 0; z-index: 20;
   background: var(--surface);
@@ -27,11 +40,10 @@
   border-bottom: 3px solid transparent;
 }
 .pg-jump a:hover { color: var(--ink); border-bottom-color: var(--line); }
-.pg-jump a.is-sos { color: var(--red); font-weight: 700; }
 
-/* ---------- 必ず守ってほしい3つ ---------- */
-.must3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: m; }
-.must3 li {
+/* ---------- 守ってほしいこと（2つ） ---------- */
+.must2 { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: m; }
+.must2 > li {
   counter-increment: m;
   position: relative;
   background: var(--surface);
@@ -40,7 +52,7 @@
   border-radius: var(--radius-s);
   padding: 14px 16px 14px 58px;
 }
-.must3 li::before {
+.must2 > li::before {
   content: counter(m);
   position: absolute; left: 16px; top: 15px;
   width: 30px; height: 30px; border-radius: 50%;
@@ -48,30 +60,115 @@
   background: var(--brand); color: #fff;
   font-weight: 700; font-size: .9375rem;
 }
-.must3 strong { display: block; font-size: 1.125rem; line-height: 1.5; }
-.must3 span { display: block; margin-top: 4px; font-size: .9375rem; color: var(--muted); }
-/* 着替えがいちばん目立つように（観客席での着替えを注意されたことがあるため） */
-.must3 .must-top { border: 2px solid var(--red); border-left-width: 6px; padding-top: 18px; padding-bottom: 18px; }
-.must3 .must-top::before { background: var(--red); top: 19px; }
-.must3 .must-top strong { font-size: 1.3125rem; color: var(--red); }
-.must3 .must-top span { color: var(--ink); }
+.must2 strong { display: block; font-size: 1.1875rem; line-height: 1.5; margin-bottom: 4px; }
+.must2 ul { margin: 0; padding-left: 1.1em; }
+.must2 ul li { margin: 3px 0; }
+.must2 ul li::marker { color: var(--red); }
+.must2 ul b { color: var(--red); }
 
 /* 【要確認】：決まっていないことは赤字で残す */
 .tbc { color: var(--red); font-weight: 700; }
-.pg-error { margin: 0; padding: 12px 14px; border-left: 3px solid var(--red); background: var(--surface); }
 
-/* ---------- 当日の流れ・緊急時の手順 ---------- */
+/* ---------- 手順 ---------- */
 .pg-steps > li { padding-bottom: 14px; }
 .pg-steps > li:last-child { padding-bottom: 0; }
 .pg-steps > li > p { margin: 0; padding-top: 1px; }
-.pg-steps > li h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.pg-steps > li h3 + p { padding-top: 0; }
-.tag {
-  font-size: .75rem; font-weight: 700; line-height: 1.7;
-  padding: 0 8px; border-radius: 999px;
-  background: var(--pool); color: var(--navy);
+.pg-steps b { font-weight: 700; margin-right: 8px; }
+
+/* ---------- 緊急対応（折りたたみ）。開くまでは目立たせない ---------- */
+.sos {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--navy);
+  border-radius: var(--radius-s);
 }
-.tag:first-of-type { margin-left: 4px; }
+.sos summary, .fold summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px;
+}
+.sos summary { padding: 14px 16px; }
+.sos summary::-webkit-details-marker, .fold summary::-webkit-details-marker { display: none; }
+.sos summary::after, .fold summary::after {
+  content: ''; grid-row: 1 / span 2; grid-column: 2;
+  width: 10px; height: 10px; margin-top: -4px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); transition: transform .2s;
+}
+.sos[open] summary::after, .fold[open] summary::after { transform: rotate(-135deg); margin-top: 6px; }
+.sos-title { font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; color: var(--navy); line-height: 1.4; }
+.sos-sub { font-size: .8125rem; color: var(--muted); }
+.sos-body { padding: 0 16px 18px; }
+.sos-body h3 { margin-top: 20px !important; }
+.sos .hotlines { margin-bottom: 8px; }
+.sos .hotlines strong { font-size: 1rem; }
+
+/* 当日の動き（優先度が低いので、たたんでおく） */
+.fold { border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold summary { padding: 14px 0; font-weight: 700; }
+.fold > .steps { margin: 4px 0 18px; }
+
+/* ---------- 会場のつくり（断面イメージ）と場所ごとの使い方 ---------- */
+.levels { display: grid; gap: 14px; margin: 8px 0 0; }
+@media (min-width: 600px) { .levels { grid-template-columns: 300px 1fr; align-items: start; } }
+.pg-fig { margin: 0; }
+.pg-fig svg { display: block; width: 100%; height: auto; }
+.section-fig { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 8px; }
+.f-lv1 { fill: var(--fg-lv1); }
+.f-lv2 { fill: var(--fg-lv2); }
+.f-lv3 { fill: var(--fg-lv3); }
+.f-water { fill: var(--fg-water); }
+.f-rail { stroke: var(--navy); stroke-width: 3; }
+.f-wall { stroke: var(--line); stroke-width: 2; }
+.f-stair { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linejoin: round; }
+.f-door rect { fill: var(--navy); }
+.f-num circle { fill: var(--navy); }
+.f-num text { fill: var(--surface); font-family: var(--f-body); font-weight: 700; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.f-tag { fill: var(--ink); font-family: var(--f-body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; }
+.f-tag-s { fill: var(--muted); font-family: var(--f-body); font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.f-on-water { fill: var(--ink); }
+.f-tiny { fill: var(--muted); font-family: var(--f-body); font-size: 11px; text-anchor: start; dominant-baseline: central; }
+
+.areas { display: grid; gap: 8px; }
+.area { display: grid; grid-template-columns: 6.5em 1fr; border: 1px solid var(--line); border-left-width: 6px; border-radius: var(--radius-s); overflow: hidden; background: var(--surface); }
+.a1 { border-left-color: var(--fg-lv1); }
+.a2 { border-left-color: var(--fg-lv2); }
+.a3 { border-left-color: var(--fg-lv3); }
+.area-name {
+  margin: 0; padding: 12px 6px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  border-right: 1px solid var(--line);
+  font-family: var(--f-display); font-weight: 800; font-size: 1rem; line-height: 1.4; color: var(--navy);
+  word-break: keep-all;
+}
+.area-name small { font-family: var(--f-body); font-weight: 500; font-size: .75rem; color: var(--muted); margin-top: 2px; }
+.area-body { padding: 10px 12px; }
+.area-use { margin: 0 0 2px; font-weight: 700; }
+.area-body ul { margin: 0; padding-left: 1.1em; font-size: .9375rem; }
+.area-body li { margin: 2px 0; }
+.area-body li::marker { color: var(--red); }
+
+/* ---------- 入り方（動線） ---------- */
+.routes { display: grid; gap: 10px; margin: 8px 0; }
+.route-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px 14px; }
+.route-who { margin: 0 0 8px; font-weight: 700; color: var(--navy); }
+.route-chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.route-chain li {
+  position: relative;
+  background: var(--pool); border-radius: var(--radius-s);
+  padding: 6px 10px; font-size: .875rem; line-height: 1.5;
+}
+.route-chain li b { font-size: 1rem; color: var(--ink); margin-right: 8px; }
+.route-chain li small { display: block; font-size: .75rem; margin-top: 2px; }
+/* つなぎの▼（折り返しで矢印が行頭に来ないよう、縦に並べる） */
+.route-chain li + li::before {
+  content: ''; position: absolute; left: 18px; top: -12px;
+  border-top: 8px solid var(--navy); border-left: 6px solid transparent; border-right: 6px solid transparent;
+}
+@media (min-width: 600px) {
+  .routes { grid-template-columns: repeat(3, 1fr); align-items: start; }
+}
+.route-note { margin: 8px 0 0; font-size: .8125rem; color: var(--muted); }
 
 /* ---------- 施設利用ルール ---------- */
 .pg-rules { margin: 0; border-top: 1px solid var(--line); }
@@ -83,145 +180,20 @@
 .pg-rules .rule-top dt { color: var(--red); }
 .pg-rules .rule-top dd { font-weight: 700; }
 
-/* ---------- 緊急時（折りたたみ） ---------- */
-.sos {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--red);
-  border-radius: var(--radius-s);
-}
-.sos summary {
-  list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px;
-  padding: 14px 16px;
-}
-.sos summary::-webkit-details-marker { display: none; }
-.sos summary::after {
-  content: ''; grid-row: 1 / span 2; grid-column: 2;
-  width: 10px; height: 10px; margin-top: -4px;
-  border-right: 2px solid var(--red); border-bottom: 2px solid var(--red);
-  transform: rotate(45deg); transition: transform .2s;
-}
-.sos[open] summary::after { transform: rotate(-135deg); margin-top: 6px; }
-.sos-title { font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; color: var(--red); line-height: 1.4; }
-.sos-sub { font-size: .8125rem; color: var(--muted); }
-.sos-body { padding: 0 16px 18px; }
-.sos-body h3 { margin-top: 20px !important; }
-.sos .hotlines { margin-bottom: 8px; }
-.sos .hotlines strong { font-size: 1rem; }
-
-/* ---------- 図（会場の動線・日によって変わる配置） ----------
-   色はトークンにして、暗い画面と印刷でも読めるようにする */
-.theme-doc {
-  --fg-gal: #EADFC4;      /* ギャラリー */
-  --fg-watch: #D8C083;    /* ギャラリーの観戦スペース */
-  --fg-pass: #E8B6AF;     /* ギャラリーの通路 */
-  --fg-pool: #C9D5E5;
-  --fg-pool-line: #4D6B98;
-  --fg-lane: #8EA2BE;
-  --fg-off: #EEF1F5;      /* 立ち入らない・使わない */
-  --fg-hatch: #8C97A8;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-doc {
-    --fg-gal: #3B3526; --fg-watch: #6A5A30; --fg-pass: #6E3D3C;
-    --fg-pool: #22344F; --fg-pool-line: #7F9CC9; --fg-lane: #4E6585;
-    --fg-off: #1A2438; --fg-hatch: #6F7B8F;
-  }
-}
-.pg-fig { margin: 0; }
-.pg-fig svg { display: block; width: 100%; height: auto; }
-.f-frame { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
-.f-gal { fill: var(--fg-gal); }
-.f-watch { fill: var(--fg-watch); }
-.f-pass { fill: var(--fg-pass); }
-.f-pool { fill: var(--fg-pool); stroke: var(--fg-pool-line); stroke-width: 2; }
-.f-lane line { stroke: var(--fg-lane); stroke-width: 1.2; stroke-dasharray: 5 5; }
-.f-off { fill: var(--fg-off); }
-.f-hatch { stroke: var(--fg-hatch); stroke-width: 1.4; }
-.f-hatched { fill: url(#pg-hatch); stroke: var(--fg-hatch); stroke-width: 1.2; }
-.f-unused { opacity: .85; }
-.f-stairs { fill: var(--navy); }
-.f-step line { stroke: var(--surface); stroke-width: 2; }
-.f-landing { fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-dasharray: 6 4; }
-.f-pass.f-landing { fill: var(--fg-pass); }
-.f-walk { fill: none; stroke: var(--navy); stroke-width: 4; stroke-linejoin: round; }
-.f-dash { stroke-dasharray: 10 7; }
-.f-arrowhead { fill: var(--navy); }
-.f-label { fill: var(--ink); font-family: var(--f-body); font-size: 17px; text-anchor: middle; dominant-baseline: central; opacity: .8; }
-.f-big { font-size: 26px; font-weight: 700; opacity: 1; }
-.f-num circle { fill: var(--navy); }
-.f-num text { fill: var(--surface); font-family: var(--f-body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; }
-.f-num.f-sm text { font-size: 15px; }
-.f-hq circle { fill: var(--red); stroke: var(--surface); stroke-width: 3; }
-.f-hq text { fill: #fff; font-family: var(--f-body); font-weight: 700; font-size: 14px; text-anchor: middle; dominant-baseline: central; }
-
-.flow-fig { display: grid; gap: 16px; align-items: start; margin: 8px 0 8px; }
-.flow-fig .pg-fig { max-width: 220px; width: 100%; margin: 0 auto; }
-@media (min-width: 560px) { .flow-fig { grid-template-columns: 260px 1fr; } }
-.route { list-style: none; margin: 0; padding: 0; counter-reset: r; }
-.route li { position: relative; padding: 2px 0 2px 44px; }
-.route li:not(.route-mid) { counter-increment: r; padding-top: 8px; padding-bottom: 8px; }
-.route li:not(.route-mid)::before {
-  content: counter(r);
-  position: absolute; left: 0; top: 10px;
-  width: 30px; height: 30px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--navy); color: var(--surface); font-weight: 700; font-size: .9375rem;
-}
-.route b { display: block; font-size: 1.125rem; line-height: 1.5; }
-.route-mid { font-size: .875rem; color: var(--navy); }
-.route-mid::before { content: '▼'; position: absolute; left: 8px; top: 3px; font-size: .75rem; }
-.fig-note { margin: 12px 0 0; font-size: .8125rem; color: var(--muted); line-height: 1.7; }
-
-.areas { display: grid; gap: 10px; margin: 8px 0 0; }
-.area { display: grid; grid-template-columns: 7.5em 1fr; border: 1px solid var(--line); border-radius: var(--radius-s); overflow: hidden; background: var(--surface); }
-.area-name {
-  margin: 0; padding: 14px 8px;
-  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-  background: var(--navy-deep); color: #fff;
-  font-family: var(--f-display); font-weight: 800; font-size: 1rem; line-height: 1.4; word-break: keep-all;
-}
-.area-name small { font-family: var(--f-body); font-weight: 500; font-size: .6875rem; color: #C9D3E6; margin-top: 4px; }
-.area-body { padding: 12px 14px; }
-.area-use { margin: 0 0 4px; font-weight: 700; }
-.area-body ul { margin: 0; padding-left: 1.1em; font-size: .9375rem; }
-.area-body li { margin: 2px 0; }
-.area-body li::marker { color: var(--red); }
-
-.layouts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; }
-.layouts figcaption { text-align: center; font-size: .8125rem; color: var(--muted); margin-bottom: 4px; }
-.layouts figcaption b { display: block; font-family: var(--f-display); font-weight: 800; font-size: 1.125rem; color: var(--ink); }
-.legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: .875rem; }
-.legend li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; }
-.sw { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 26px; height: 16px; margin-top: 4px; border-radius: 3px; border: 1px solid var(--line); }
-.sw-pass { background: var(--fg-pass); }
-.sw-watch { background: var(--fg-watch); }
-.sw-off { background: repeating-linear-gradient(45deg, var(--fg-off) 0 4px, var(--fg-hatch) 4px 5.5px); }
-.sw-hq { background: var(--red); border-radius: 50%; width: 16px; margin-left: 5px; }
-
-.pg-steps b { font-weight: 700; margin-right: 8px; }
-
-/* ---------- 概要と運営体制 ---------- */
+/* ---------- 概要 ---------- */
 .pg-spec > div { grid-template-columns: 7em 1fr; }
 .pg-spec dt { font-size: .9375rem; }
-.pg-roles { margin: 0; border-top: 1px solid var(--line); }
+.pg-roles { margin: 12px 0 0; border-top: 1px solid var(--line); }
 .pg-roles > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .pg-roles dt { font-weight: 700; font-size: .9375rem; color: var(--navy); }
 .pg-roles dd { margin: 0; }
 .pg-roles dd small { display: block; color: var(--muted); }
 .pg-roles a { color: var(--navy); font-weight: 700; }
-.pg-after { margin-top: 12px; font-size: .9375rem; }
 
 /* ---------- フッター ---------- */
 .pg-footer p { margin: 0 0 12px; }
 .pg-footer .btn { border: 0; cursor: pointer; font-family: inherit; }
 .pg-url { word-break: break-all; }
-
-@media (min-width: 560px) {
-  .must3 strong { font-size: 1.1875rem; }
-  .must3 .must-top strong { font-size: 1.4375rem; }
-}
 
 /* ==========================================================================
    印刷・PDF（体育研究所に紙で出すとき）
@@ -230,11 +202,11 @@
 @media print {
   @page { size: A4 portrait; margin: 14mm 14mm 16mm; }
 
-  /* 暗い画面の端末から印刷しても、明るい色で出す */
   :root:not([data-theme="light"]) .theme-doc, .theme-doc {
     --paper: #FFFFFF; --surface: #FFFFFF; --pool: #EEF2F7;
     --ink: #000000; --muted: #444B57; --line: #BFC7D3;
     --navy: #0F2A5C; --red: #B4182D; --gold: #8F7130;
+    --fg-lv1: #D8C083; --fg-lv2: #E8B6AF; --fg-lv3: #B9C9DE; --fg-water: #7FA2CF;
   }
   body { font-size: 10.5pt; line-height: 1.7; background: #fff; }
 
@@ -250,26 +222,20 @@
   .panel h2 { font-size: 14pt; margin-bottom: 8px; padding-bottom: 4px; break-after: avoid; }
   .panel h3 { break-after: avoid; }
 
-  .sos { border: 0; padding: 0; }
+  .sos { border: 0; }
   .sos summary { padding: 0 0 6px; border-bottom: 1px solid var(--line); }
-  .sos summary::after, .sos-sub { display: none; }
+  .sos summary::after, .fold summary::after, .sos-sub { display: none; }
   .sos-body { padding: 8px 0 0; }
-  .theme-doc, :root:not([data-theme="light"]) .theme-doc {
-    --fg-gal: #EADFC4; --fg-watch: #D8C083; --fg-pass: #E8B6AF;
-    --fg-pool: #C9D5E5; --fg-pool-line: #4D6B98; --fg-lane: #8EA2BE;
-    --fg-off: #EEF1F5; --fg-hatch: #8C97A8;
-  }
-  .area-name { background: none; color: #000; border-right: 1px solid var(--line); }
-  .area-name small { color: #444; }
-  .flow-fig { grid-template-columns: 200px 1fr; }
-  .layouts { max-width: 420px; }
-  .pg-fig, .area, .legend, .flow-fig { break-inside: avoid; }
-  .route li:not(.route-mid)::before { background: none; color: #000; border: 1.5px solid #000; }
-  .must3 li, .steps > li, .pg-rules > div, .hotlines li, .pg-roles > div, .spec > div, .note { break-inside: avoid; }
+  .fold summary { padding: 8px 0 4px; }
+
+  .levels { grid-template-columns: 220px 1fr; }
+  .must2 > li, .steps > li, .pg-rules > div, .hotlines li, .pg-roles > div, .spec > div,
+  .area, .route-card, .pg-fig { break-inside: avoid; }
 
   /* 背景色は印刷されないことが多いので、丸数字は線と黒い字にする */
-  .must3 li::before, .steps > li::before { background: none !important; color: #000 !important; border: 1.5px solid #000; }
-  .must3 .must-top::before { border-color: var(--red); color: var(--red) !important; }
+  .must2 > li::before, .steps > li::before { background: none !important; color: #000 !important; border: 1.5px solid #000; }
+  .route-chain li { background: none; border: 1px solid var(--line); }
+  .area { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .hot-primary { background: none !important; color: #000; border: 2px solid var(--red) !important; }
   .hot-primary .hot-label { color: #000 !important; }
   .hot-primary .hot-num a { color: var(--red) !important; font-size: 1.5rem; }

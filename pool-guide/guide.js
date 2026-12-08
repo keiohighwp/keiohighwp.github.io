@@ -1,8 +1,8 @@
 /* ==========================================================================
    合同練習 会場利用ガイド（/pool-guide/ だけで使う）
-   【緊急時の折りたたみ】ふだんは閉じておき、読まなくても済むようにする。
-   ただし「緊急時」のリンクや #emergency で来たときは開く。
-   【印刷】閉じたままだと中身が紙に出ないので、印刷の間だけ開く。
+   【折りたたみ】緊急対応と当日の動きは、ふだんは閉じておく。
+   「緊急対応」のリンクや #emergency で来たときは開く。
+   【印刷】閉じたままだと中身が紙に出ないので、印刷の間だけ全部開く。
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,20 +15,17 @@
   window.addEventListener('hashchange', openIfHash);
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href="#emergency"]');
-    if (a && sos) sos.open = true;
-    var b = e.target.closest('[data-print]');
-    if (b) { e.preventDefault(); window.print(); }
+    if (e.target.closest('a[href="#emergency"]') && sos) sos.open = true;
+    if (e.target.closest('[data-print]')) { e.preventDefault(); window.print(); }
   });
 
-  var wasOpen = null;
+  var saved = [];
   window.addEventListener('beforeprint', function () {
-    if (!sos) return;
-    wasOpen = sos.open;
-    sos.open = true;
+    saved = [];
+    document.querySelectorAll('details').forEach(function (d) { saved.push([d, d.open]); d.open = true; });
   });
   window.addEventListener('afterprint', function () {
-    if (sos && wasOpen !== null) sos.open = wasOpen;
-    wasOpen = null;
+    saved.forEach(function (x) { x[0].open = x[1]; });
+    saved = [];
   });
 })();
