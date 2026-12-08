@@ -152,8 +152,8 @@
           '<p class="award-timing">' + esc(a.timing) + '</p>';
         if (withWinners) {
           html += '<ul class="winners">' + a.winners.map(function (w) {
-            return '<li><span class="w-year">' + w.year + '年度</span><span class="w-name">' + esc(w.name) + '</span><p>' + esc(w.reason) + '</p></li>';
-          }).join('') + '<li class="w-next">' + a.next + '年度　選考中</li></ul>';
+            return '<li><span class="w-year">' + esc(w.when || w.year + '年度') + '</span><span class="w-name">' + esc(w.name) + '</span><p>' + esc(w.reason) + '</p></li>';
+          }).join('') + '<li class="w-next">' + esc(a.nextWhen || a.next + '年度') + '　選考中</li></ul>';
         }
         return html + '</article>';
       }).join('') + '</div>';
