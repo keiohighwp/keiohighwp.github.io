@@ -11,11 +11,12 @@
 _tools/ は Jekyll が公開しないフォルダ。
 
 図はイメージ（実寸ではない）。形は、相澤が写真と協生館のフロアマップで確かめたもの（2026-12-08）
-  ・観客席はプール（50m）の長い辺に向き合う。1F 館内の床＝観客席のいちばん上の段（⑧から入る）
+  ・観客席はプール（50m）の長い辺に向き合う。1F 館内の床＝観客席のいちばん上の段（観客席扉から入る）
   ・両端に、観客席の上段からまっすぐ下りる階段 → 中二階の高さの踊り場（プール側へ張り出す）
     → 短い辺の通路 → プールサイドへ下りる階段（足もとはプールの端から5mほど手前）。左右対称
   ・階段はどれも段の下が抜けた薄い階段。中二階へは、踊り場で折り返して階段の下をくぐる
-  ・更衣室（B1）は、観客席に向かって左の端の外。④⑤からプールサイドへ出る
+  ・更衣室（B1）は、観客席に向かって左の端の外。シャワー室の先からプールサイドへ出る
+  ・扉の番号（解錠申請書のもの）は図に入れない（どのマップにも無いため。2026-12-08 相澤）
 """
 import math, re, pathlib
 
@@ -149,7 +150,7 @@ def fig_a():
     # 左の端（手前）
     g += end_parts(False)
     g.append(pline('rt c', (18, -4.5, 9.35), (4.8, -4.5, 9.35), (4.8, 3, 4.65), (5.2, 5.6, 4.25), (3.2, 6.4, 4.25), (1.5, 4.6, 4.25), (1.6, 2.2, 4.25)))
-    # 観客：1F 館内から⑧を通って観客席へ
+    # 観客：1F 館内から観客席扉を通って観客席へ
     g.append(pline('rt g', (30, -12.5, 10), (30, -7, 10), (30, -3.6, 8.9), arrow='g'))
 
     body = ''.join(g)
@@ -165,9 +166,9 @@ def fig_a():
     x, y = at((1.5, 20, 1.5), -34, 22); lab.append(pill(x, y, '階段', 'n', 16))
     x, y = at((58.5, 20, 1.5), 30, 10); lab.append(pill(x, y, '階段', 'n', 16))
     x, y = at((-20, 13, 0), -6, 22); lab.append(pill(x, y, 'EV・階段から', 'n', 16))
-    x, y = at((-13, 13, 0), -2, -26); lab.append(num(x, y, '1', 15))
-    x, y = at((-0.6, 9.5, 0), -4, -30); lab.append(num(x, y, '4', 15))
-    x, y = at((30, -7, 12), 0, -14); lab.append(num(x, y, '8', 15))
+    x, y = at((-13, 13, 0), 0, -34); lab.append(pill(x, y, '体育施設入口', 'n', 14))
+    x, y = at((-0.6, 9.5, 0), 34, -40); lab.append(pill(x, y, 'プール入口', 'n', 14))
+    x, y = at((30, -7, 12), -6, -18); lab.append(pill(x, y, '観客席扉', 'g', 14))
     xs = [a for a, b in BB]; ys = [b for a, b in BB]
     vb = f'{min(xs) - 20:.0f} {min(ys) - 30:.0f} {max(xs) - min(xs) + 40:.0f} {max(ys) - min(ys) + 74:.0f}'
     title = ('会場の鳥観図。プールの長い辺に1Fの観客席が向き合い、その下に中二階がある。'
@@ -206,11 +207,11 @@ def fig_b():
     o.append('<polyline class="ent" points="140,84 140,110" marker-end="url(#ah-p)"/>')
     o.append('<polyline class="ent" points="22,560 54,560" marker-end="url(#ah-p)"/>')
     lab = [pill(140, 72, 'メインエントランス', 'n', 13.5), pill(24, 594, 'サブエントランス', 'n', 13.5)]
-    lab.append(pill(258, 474, '観客席扉⑧', 'g', 13.5, '保護者・関係者'))
+    lab.append(pill(258, 474, '観客席扉', 'g', 13.5, '保護者・関係者'))
     o.append('<polyline class="rt g" points="254,458 236,442 214,438" marker-end="url(#ah-g)"/>')
     lab.append(pill(158, 532, '選手・引率者は', 'p', 13.5, 'ここから B1 へ'))
     o.append('<polyline class="rt p" points="158,510 158,488" marker-end="url(#ah-p)"/>')
-    o.append(num(200, 438, '8', 10))
+    o.append('<rect class="door" x="197" y="428" width="6" height="20" rx="1"/>')
     title = ('協生館1Fの略図。上にメインエントランス、左下にサブエントランス。'
              '保護者・関係者はプールの上にある観客席へ、観客席扉8から入る。'
              '選手・引率者は、日吉メディカルクリニック（S01）の横のEV・階段でB1へ下りる。')
@@ -239,9 +240,13 @@ def fig_c():
     # 動線（男子は実線、女子は点線）
     o.append('<polyline class="rt p" points="273,318 300,300 504,300 504,166 384,166" marker-end="url(#ah-p)"/>')
     o.append('<polyline class="rt p dot" points="504,306 600,306 600,160 384,160" marker-end="url(#ah-p)"/>')
-    o.append(num(318, 300, '1', 11) + num(504, 290, '2', 11) + num(600, 290, '3', 11) +
-             num(504, 176, '4', 11) + num(600, 176, '5', 11))
-    o.append(pill(255, 120, 'プール（50m）', 'w', 17))
+    # 扉（番号は付けない）
+    o.append('<rect class="door" x="315" y="291" width="6" height="22" rx="1"/>')
+    o.append('<rect class="door" x="494" y="173" width="20" height="6" rx="1"/><rect class="door" x="590" y="173" width="20" height="6" rx="1"/>')
+    o.append('<rect class="door" x="494" y="287" width="20" height="6" rx="1"/><rect class="door" x="590" y="287" width="20" height="6" rx="1"/>')
+    o.append(pill(300, 268, '体育施設入口', 'n', 13))
+    o.append(pill(552, 128, 'プール入口', 'n', 13))
+    o.append(pill(288, 120, 'プール（50m）', 'w', 17))
     o.append('<text class="rn vt" x="369" y="126">プールサイド</text>')
     title = ('B1の略図。EV・階段から体育施設入口1を通って廊下2へ。男子は2から更衣室、シャワー、4を通り、'
              '女子は3から更衣室、シャワー、5を通る。どちらも通路に出て、プールサイドへ。')
