@@ -1,21 +1,10 @@
 /* ==========================================================================
    合同練習 会場利用ガイド（/pool-guide/ だけで使う）
-   【折りたたみ】緊急対応と当日の動きは、ふだんは閉じておく。
-   「緊急対応」のリンクや #emergency で来たときは開く。
-   【印刷】閉じたままだと中身が紙に出ないので、印刷の間だけ全部開く。
+   【印刷】折りたたんだ「運営・施設の方へ」も紙に出るよう、印刷の間だけ全部開く。
    ========================================================================== */
 (function () {
   'use strict';
-  var sos = document.getElementById('emergency');
-
-  function openIfHash() {
-    if (sos && location.hash === '#emergency') sos.open = true;
-  }
-  openIfHash();
-  window.addEventListener('hashchange', openIfHash);
-
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a[href="#emergency"]') && sos) sos.open = true;
     if (e.target.closest('[data-print]')) { e.preventDefault(); window.print(); }
   });
 
