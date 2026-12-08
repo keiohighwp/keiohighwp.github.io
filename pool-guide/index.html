@@ -7,7 +7,7 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#0F2A5C">
   <title>合同練習 会場利用ガイド｜慶應義塾日吉協生館プール</title>
-  <meta name="description" content="慶應義塾日吉協生館プールでの合同練習（練習試合形式・非公式）の会場利用ガイド。当日の流れ、施設利用ルール、緊急時の対応。">
+  <meta name="description" content="慶應義塾日吉協生館プールでの合同練習（練習試合形式・非公式）の会場利用ガイド。緊急時の対応、利用ルール、会場の動線。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -19,37 +19,49 @@
 
 <!-- ======================================================================
      合同練習 会場利用ガイド（運営マニュアルの確定版をWebにしたもの）
-     ・日付ごとに変わること（利用日・時間・更衣室・現場責任者・参加校）と
-       最終更新日・AEDの場所は data.json だけを直す
-     ・ルールの文を変えたら、data.json の「最終更新日」も変える
-     ・連絡先は施設の番号だけ載せる（2026-12-08 決定）。
-       利用責任者の携帯・メールは載せず、案内メールの署名で伝える
-     ・canon.js / app.js は読み込まない（部のサイトとは独立したページ）
+     ・利用日は載せない（更新し続ける手間をなくすため。2026-12-08 相澤）。
+       日付・時間・更衣室・現場責任者は、各校への案内メールで伝える
+     ・並びは優先度順：3つ → 緊急時（折りたたみ）→ ルール → 概要
+     ・連絡先は施設の番号だけ。利用責任者の携帯・メールは載せない
+     ・ルールの文を変えたら「最終更新」の日付（2か所）も変える
+     ・図はイメージ（実寸ではない）。第1回の「会場の使い方」の図をもとにした
      ====================================================================== -->
+
+<!-- 図で共通に使う部品（矢印・斜線） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="pg-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0L10 5L0 10z" class="f-arrowhead"/>
+    </marker>
+    <pattern id="pg-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" class="f-off"/>
+      <line x1="0" y1="0" x2="0" y2="7" class="f-hatch"/>
+    </pattern>
+  </defs>
+</svg>
 
 <header class="doc-header">
   <div class="doc-header-inner">
     <p class="doc-club">主催　慶應義塾高等学校水泳部（水球部門）</p>
     <h1 class="doc-title">合同練習<br>会場利用ガイド</h1>
     <p class="doc-lead">慶應義塾日吉協生館プール<br>練習試合形式・非公式／入場料・参加費なし</p>
-    <p class="doc-meta">最終更新 <span data-updated></span></p>
+    <p class="doc-meta">最終更新 2026年12月8日</p>
   </div>
 </header>
 <div class="lane-rope" aria-hidden="true"></div>
 
 <nav class="pg-jump" aria-label="ページ内の項目">
   <ul>
-    <li><a href="#days-sec">利用日</a></li>
-    <li><a href="#flow">当日の流れ</a></li>
-    <li><a href="#rules">ルール</a></li>
+    <li><a href="#must">守ってほしい3つ</a></li>
     <li><a href="#emergency" class="is-sos">緊急時</a></li>
+    <li><a href="#rules">ルール</a></li>
     <li><a href="#about">概要</a></li>
   </ul>
 </nav>
 
 <main class="doc-main panel">
 
-  <!-- ========== 最重要3つ ========== -->
+  <!-- ========== サマリー ========== -->
   <section id="must" aria-labelledby="h-must">
     <h2 id="h-must">必ず守ってほしい3つ</h2>
     <ol class="must3">
@@ -68,53 +80,187 @@
     </ol>
   </section>
 
-  <!-- ========== 利用日（data.json から） ========== -->
-  <section id="days-sec" aria-labelledby="h-days">
-    <h2 id="h-days">利用日</h2>
-    <div id="days" class="days" aria-live="polite">
-      <p class="days-empty">読み込み中…</p>
-      <noscript><p class="days-empty">日程は案内メールをご覧ください。</p></noscript>
-    </div>
+  <!-- ========== 安全管理・緊急時の対応（ふだんは閉じておく） ========== -->
+  <section aria-label="安全管理・緊急時の対応">
+    <details id="emergency" class="sos">
+      <summary>
+        <span class="sos-title">安全管理・緊急時の対応</span>
+        <span class="sos-sub">けが人・急病人が出たら開く（119・防災センター）</span>
+      </summary>
+      <div class="sos-body">
+        <ul class="hotlines">
+          <li class="hot-primary">
+            <span class="hot-label">けが人・急病人</span>
+            <strong>救急車</strong>
+            <span class="hot-num"><a href="tel:119">119</a></span>
+          </li>
+          <li>
+            <span class="hot-label">救急車の誘導の依頼・施設の緊急連絡</span>
+            <strong>協生館防災センター</strong>
+            <span class="hot-num"><a href="tel:0455642452">045-564-2452</a><small>内線37100</small></span>
+          </li>
+        </ul>
+
+        <h3>けが人・急病人が出たら</h3>
+        <ol class="steps pg-steps">
+          <li><p>プレーを止め、現場責任者に知らせる。</p></li>
+          <li><p>必要なら119番に通報する。<br>AEDの設置場所：<span class="tbc">【要確認】</span></p></li>
+          <li><p>防災センターに連絡し、救急車の誘導を依頼する。</p></li>
+          <li><p>引率責任者が、本人の学校と保護者に連絡する。</p></li>
+          <li><p>現場責任者が経過を記録し、利用責任者（相澤）が翌日までに体育研究所へ報告する。</p></li>
+        </ol>
+
+        <h3>ふだんの見守り</h3>
+        <p>練習・試合中は、審判とは別に、各校の引率責任者がプールサイドで自校の選手を見守る。</p>
+        <p class="small">けがの補償は、各校が加入する保険で対応する。参加申込の時点で各校の加入を確認する。</p>
+      </div>
+    </details>
   </section>
 
-  <!-- ========== 当日の流れ ========== -->
-  <section id="flow" aria-labelledby="h-flow">
-    <h2 id="h-flow">当日の流れ</h2>
-    <ol class="steps pg-steps">
-      <li>
-        <h3>解錠<span class="tag">施設</span></h3>
-        <p>申請書の解錠箇所を、防災センター・運営サービスが申請時刻に解錠。</p>
-      </li>
-      <li>
-        <h3>受付<span class="tag">現場責任者</span><span class="tag">引率責任者</span></h3>
-        <p>現場責任者が体育施設入口で、各校の引率責任者と人数を確認。</p>
-      </li>
-      <li>
-        <h3>更衣<span class="tag">選手</span></h3>
-        <p>選手は申請した更衣室で着替え、貴重品はチームでまとめて管理。</p>
-      </li>
-      <li>
-        <h3>練習・試合<span class="tag">全員</span></h3>
-        <p>プールサイドは選手・審判・引率者のみ。保護者は観客席へ。</p>
-      </li>
-      <li>
-        <h3>更衣・退出<span class="tag">全員</span></h3>
-        <p>最終試合後30分以内に、全員が着替えを終えて退出。</p>
-      </li>
-      <li>
-        <h3>原状回復<span class="tag">現場責任者</span></h3>
-        <p>現場責任者が更衣室・観客席・プールサイドを巡回し、忘れ物とゴミを確認。</p>
-      </li>
-      <li>
-        <h3>退館<span class="tag">現場責任者</span></h3>
-        <p>全員の退館を確認し、施錠の要否を防災センターに連絡。</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ========== 施設利用ルール ========== -->
+  <!-- ========== 利用ルール・マナー・設備保護のお願い ========== -->
   <section id="rules" aria-labelledby="h-rules">
-    <h2 id="h-rules">施設利用ルール</h2>
+    <h2 id="h-rules">利用ルール・マナー・設備保護のお願い</h2>
+
+    <h3>会場の動線</h3>
+    <div class="flow-fig">
+      <figure class="pg-fig">
+        <svg viewBox="-34 0 452 766" role="img" aria-labelledby="fig-flow-t">
+          <title id="fig-flow-t">会場の動線。入口1からプールサイドを通り、階段2でギャラリーへ上がり、ギャラリーを少し戻って踊り場3から観客席へ上がる。</title>
+          <rect class="f-frame" x="18" y="10" width="394" height="695"/>
+          <rect class="f-gal" x="32" y="34" width="70" height="652"/>
+          <rect class="f-gal" x="102" y="625" width="220" height="60"/>
+          <rect class="f-pool" x="122" y="115" width="255" height="485"/>
+          <g class="f-lane">
+            <line x1="154" y1="125" x2="154" y2="590"/><line x1="186" y1="125" x2="186" y2="590"/>
+            <line x1="218" y1="125" x2="218" y2="590"/><line x1="250" y1="125" x2="250" y2="590"/>
+            <line x1="282" y1="125" x2="282" y2="590"/><line x1="314" y1="125" x2="314" y2="590"/>
+            <line x1="346" y1="125" x2="346" y2="590"/>
+          </g>
+          <text class="f-label f-big" x="250" y="360">プール</text>
+          <rect class="f-stairs" x="275" y="625" width="47" height="60"/>
+          <g class="f-step"><line x1="275" y1="640" x2="322" y2="640"/><line x1="275" y1="655" x2="322" y2="655"/><line x1="275" y1="670" x2="322" y2="670"/></g>
+          <rect class="f-landing" x="101" y="588" width="45" height="98"/>
+          <path class="f-walk" d="M-2 473H113V610H258" marker-end="url(#pg-arrow)"/>
+          <path class="f-walk f-dash" d="M300 596C352 596 354 676 314 676"/>
+          <path class="f-walk f-dash" d="M276 672H162" marker-end="url(#pg-arrow)"/>
+          <g class="f-num"><circle cx="-2" cy="436" r="19"/><text x="-2" y="437">1</text></g>
+          <g class="f-num"><circle cx="372" cy="656" r="19"/><text x="372" y="657">2</text></g>
+          <g class="f-num"><circle cx="123" cy="736" r="19"/><text x="123" y="737">3</text></g>
+        </svg>
+      </figure>
+      <div class="flow-side">
+        <ol class="route">
+          <li><b>入口</b>ここで靴を脱ぎ、袋に入れて持ち歩く</li>
+          <li class="route-mid">プールサイドを通って</li>
+          <li><b>階段</b>折り返してギャラリーへ</li>
+          <li class="route-mid">ギャラリーを少し戻って</li>
+          <li><b>踊り場</b>ここから観客席へ上がる</li>
+        </ol>
+        <p class="fig-note">実線＝プールサイド<br>点線＝ギャラリー（一段上の通路）<br>踊り場の先へまっすぐ進むと観戦スペース<br>図はイメージです（実寸ではありません）</p>
+      </div>
+    </div>
+
+    <h3>場所ごとの使い方</h3>
+    <div class="areas">
+      <div class="area">
+        <p class="area-name">観客席<small>いちばん上</small></p>
+        <div class="area-body">
+          <p class="area-use">休憩・荷物置き</p>
+          <ul>
+            <li>学校ごとの番号区画の中を使う</li>
+            <li>着替えはしない（更衣室で）</li>
+            <li>荷物を広げて置かない</li>
+            <li>飲食OK（ゴミは持ち帰り）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="area">
+        <p class="area-name">ギャラリー<small>プールを見下ろす通路</small></p>
+        <div class="area-body">
+          <p class="area-use">移動と観戦</p>
+          <ul>
+            <li>階段〜踊り場は通路：立ち止まらない</li>
+            <li>観戦は1列で、プール側に寄る</li>
+            <li>手すりに寄りかからない</li>
+          </ul>
+        </div>
+      </div>
+      <div class="area">
+        <p class="area-name">プールサイド<small>いちばん下</small></p>
+        <div class="area-body">
+          <p class="area-use">本部・試合</p>
+          <ul>
+            <li>試合中と次の試合のチームのみ（選手・審判・引率者）</li>
+            <li>飲食禁止</li>
+            <li>本部席の周りで立ち止まらない</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>日によって変わる配置</h3>
+    <p class="small">プールを狭く使う日と広く使う日があります。どちらの日かは、当日の本部の案内に従ってください。</p>
+    <div class="layouts">
+      <figure class="pg-fig">
+        <figcaption><b>狭く使う日</b>本部は手前側</figcaption>
+        <svg viewBox="-16 0 312 510" role="img" aria-labelledby="fig-narrow-t">
+          <title id="fig-narrow-t">狭く使う日。プールの奥半分は使わず、手前で試合。本部は手前のプールサイド。ギャラリーの奥は立ち入らない。</title>
+          <rect class="f-frame" x="18" y="10" width="262" height="450"/>
+          <rect class="f-watch" x="30" y="22" width="45" height="420"/>
+          <rect class="f-hatched" x="30" y="22" width="45" height="150"/>
+          <rect class="f-pool" x="95" y="90" width="170" height="310"/>
+          <rect class="f-hatched f-unused" x="95" y="90" width="170" height="160"/>
+          <text class="f-label" x="180" y="175">使わない</text>
+          <text class="f-label f-big" x="180" y="330">試合</text>
+          <rect class="f-pass" x="75" y="410" width="150" height="32"/>
+          <rect class="f-pass f-landing" x="75" y="385" width="28" height="57"/>
+          <rect class="f-stairs" x="196" y="410" width="29" height="32"/>
+          <g class="f-step"><line x1="196" y1="420" x2="225" y2="420"/><line x1="196" y1="431" x2="225" y2="431"/></g>
+          <g class="f-hq"><circle cx="160" cy="398" r="21"/><text x="160" y="399">本部</text></g>
+          <g class="f-num f-sm"><circle cx="2" cy="260" r="14"/><text x="2" y="261">1</text></g>
+          <g class="f-num f-sm"><circle cx="252" cy="426" r="14"/><text x="252" y="427">2</text></g>
+          <g class="f-num f-sm"><circle cx="89" cy="484" r="14"/><text x="89" y="485">3</text></g>
+        </svg>
+      </figure>
+      <figure class="pg-fig">
+        <figcaption><b>広く使う日</b>本部は横側</figcaption>
+        <svg viewBox="-16 0 312 510" role="img" aria-labelledby="fig-wide-t">
+          <title id="fig-wide-t">広く使う日。プールの奥の端だけ使わず、ほぼ全体で試合。本部は横のプールサイド。ギャラリーは全体が観戦スペース。</title>
+          <rect class="f-frame" x="18" y="10" width="262" height="450"/>
+          <rect class="f-watch" x="30" y="22" width="45" height="420"/>
+          <rect class="f-pool" x="95" y="90" width="170" height="310"/>
+          <rect class="f-hatched f-unused" x="95" y="90" width="170" height="40"/>
+          <text class="f-label" x="180" y="112">使わない</text>
+          <text class="f-label f-big" x="180" y="270">試合</text>
+          <rect class="f-pass" x="75" y="410" width="150" height="32"/>
+          <rect class="f-pass f-landing" x="75" y="385" width="28" height="57"/>
+          <rect class="f-stairs" x="196" y="410" width="29" height="32"/>
+          <g class="f-step"><line x1="196" y1="420" x2="225" y2="420"/><line x1="196" y1="431" x2="225" y2="431"/></g>
+          <g class="f-hq"><circle cx="85" cy="250" r="21"/><text x="85" y="251">本部</text></g>
+          <g class="f-num f-sm"><circle cx="2" cy="260" r="14"/><text x="2" y="261">1</text></g>
+          <g class="f-num f-sm"><circle cx="252" cy="426" r="14"/><text x="252" y="427">2</text></g>
+          <g class="f-num f-sm"><circle cx="89" cy="484" r="14"/><text x="89" y="485">3</text></g>
+        </svg>
+      </figure>
+    </div>
+    <ul class="legend">
+      <li><span class="sw sw-pass"></span>ギャラリーの通路（②〜③）：立ち止まらない</li>
+      <li><span class="sw sw-watch"></span>ギャラリーの観戦スペース：1列でプール側へ。手すりに寄りかからない</li>
+      <li><span class="sw sw-off"></span>立ち入らない・使わない</li>
+      <li><span class="sw sw-hq"></span>本部（プールサイド）</li>
+    </ul>
+
+    <h3>当日の動き（参加校）</h3>
+    <ol class="steps pg-steps">
+      <li><p><b>入館</b>体育施設入口から入る。入口①で靴を脱ぎ、袋に入れて持ち歩く。</p></li>
+      <li><p><b>受付</b>引率責任者が、現場責任者に人数を伝える。</p></li>
+      <li><p><b>更衣</b>選手は申請した更衣室で着替える。貴重品はチームでまとめて管理。</p></li>
+      <li><p><b>試合・観戦</b>プールサイドは試合中と次の試合のチームのみ。保護者は観客席・ギャラリーへ。</p></li>
+      <li><p><b>退出</b>最終試合後30分以内に、全員が着替えを終えて退出。ゴミは持ち帰る。</p></li>
+      <li><p><b>退館</b>引率責任者は、自校の全員が退館するまで残る。</p></li>
+    </ol>
+
+    <h3>施設利用ルール</h3>
     <dl class="pg-rules">
       <div class="rule-top">
         <dt>着替え<small>最重要</small></dt>
@@ -127,6 +273,18 @@
       <div>
         <dt>観客席</dt>
         <dd>保護者・関係者の観戦と待機に限る。着替えと荷物の広げ置きは禁止。</dd>
+      </div>
+      <div>
+        <dt>靴</dt>
+        <dd>入口①で脱ぎ、袋に入れて持ち歩く。外に出るときは入口①で履く。</dd>
+      </div>
+      <div>
+        <dt>飲食</dt>
+        <dd>観客席・ギャラリーは可。プールサイドは禁止。</dd>
+      </div>
+      <div>
+        <dt>観戦</dt>
+        <dd>参加校の保護者・関係者のみ。外部の観客は入場不可。</dd>
       </div>
       <div>
         <dt>動線</dt>
@@ -146,42 +304,12 @@
       </div>
       <div>
         <dt>車両</dt>
-        <dd>原則として公共交通機関で来場する。入構が必要な場合は、事前に別紙で申請する。</dd>
+        <dd>原則として公共交通機関で来場する。入構が必要な場合は、事前に利用責任者（相澤）に連絡する。</dd>
       </div>
     </dl>
   </section>
 
-  <!-- ========== 緊急時 ========== -->
-  <section id="emergency" aria-labelledby="h-emergency">
-    <h2 id="h-emergency">緊急時の対応</h2>
-    <ul class="hotlines">
-      <li class="hot-primary">
-        <span class="hot-label">けが人・急病人</span>
-        <strong>救急車</strong>
-        <span class="hot-num"><a href="tel:119">119</a></span>
-      </li>
-      <li>
-        <span class="hot-label">救急車の誘導の依頼・施設の緊急連絡</span>
-        <strong>協生館防災センター</strong>
-        <span class="hot-num"><a href="tel:0455642452">045-564-2452</a><small>内線37100</small></span>
-      </li>
-    </ul>
-
-    <p>練習・試合中は、審判とは別に、各校の引率責任者がプールサイドで自校の選手を見守る。</p>
-    <h3>けが人・急病人が出たら</h3>
-    <ol class="steps pg-steps">
-      <li><p>プレーを止め、現場責任者に知らせる。</p></li>
-      <li><p>必要なら119番に通報する。<br>AEDの設置場所：<span class="tbc" data-v="aed">【要確認】</span></p></li>
-      <li><p>防災センターに連絡し、救急車の誘導を依頼する。</p></li>
-      <li><p>引率責任者が、本人の学校と保護者に連絡する。</p></li>
-      <li><p>現場責任者が経過を記録し、利用責任者（相澤）が翌日までに体育研究所へ報告する。</p></li>
-    </ol>
-    <div class="note">
-      <p>けがの補償は、各校が加入する保険で対応する。参加申込の時点で各校の加入を確認する。</p>
-    </div>
-  </section>
-
-  <!-- ========== 概要と運営体制 ========== -->
+  <!-- ========== その他（概要・運営体制・運営側の流れ） ========== -->
   <section id="about" aria-labelledby="h-about">
     <h2 id="h-about">概要と運営体制</h2>
     <h3>概要</h3>
@@ -193,7 +321,7 @@
       <div><dt>利用人数</dt><dd>1日あたり最大60名（選手・引率者・審判を含む）</dd></div>
       <div><dt>観戦者</dt><dd>参加校の保護者・関係者のみ。一般向けの告知・集客はしない</dd></div>
       <div><dt>申請</dt><dd>利用日ごとに、プール利用申込書と協生館解錠申請書を、大学水球部門の主務経由で提出する</dd></div>
-      <div><dt>参加校への案内</dt><dd>利用日の1週間前に、日付ごとの情報とこのページのURLを各校の引率責任者に送る</dd></div>
+      <div><dt>参加校への案内</dt><dd>利用日の1週間前に、日付・時間・更衣室・現場責任者と、このページのURLを各校の引率責任者に送る</dd></div>
     </dl>
 
     <h3>運営体制と連絡先</h3>
@@ -204,7 +332,7 @@
       </div>
       <div>
         <dt>当日の現場責任者</dt>
-        <dd>慶應高校の指導者（氏名は「利用日」に記載）<small>連絡は利用責任者経由</small></dd>
+        <dd>慶應高校の指導者（氏名は利用日ごとに案内メールで知らせる）<small>連絡は利用責任者経由</small></dd>
       </div>
       <div>
         <dt>各校の引率責任者</dt>
@@ -219,16 +347,23 @@
         <dd>警備室<small><a href="tel:0455631115">045-563-1115</a></small></dd>
       </div>
     </dl>
-    <p class="pg-after">各校の引率責任者は、自校の選手・保護者の行動に責任を持ち、退館まで会場に残る。</p>
+
+    <h3>当日の動き（運営）</h3>
+    <ol class="steps pg-steps">
+      <li><p><b>解錠</b>申請書の解錠箇所を、防災センター・運営サービスが申請時刻に解錠。</p></li>
+      <li><p><b>受付</b>現場責任者が体育施設入口で、各校の引率責任者と人数を確認。</p></li>
+      <li><p><b>練習・試合</b>プールサイドは選手・審判・引率者のみ。保護者は観客席へ。</p></li>
+      <li><p><b>原状回復</b>現場責任者が更衣室・観客席・プールサイドを巡回し、忘れ物とゴミを確認。</p></li>
+      <li><p><b>退館</b>全員の退館を確認し、施錠の要否を防災センターに連絡。</p></li>
+    </ol>
   </section>
 
 </main>
 
 <footer class="doc-footer pg-footer">
   <p>主催　慶應義塾高等学校水泳部（水球部門）<br>このページは主催者が作成・管理しています。</p>
-  <p>最新版　<span class="pg-url">https://keiohighwp.github.io/pool-guide/</span><br>最終更新 <span data-updated></span></p>
+  <p>最新版　<span class="pg-url">https://keiohighwp.github.io/pool-guide/</span><br>最終更新 2026年12月8日</p>
   <p class="no-print"><button type="button" class="btn" data-print>印刷・PDFにする</button></p>
-  <p class="no-print"><a href="mail.html">主催者用：案内メールの下書き</a></p>
 </footer>
 
 </body>
