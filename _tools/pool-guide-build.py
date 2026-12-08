@@ -208,7 +208,8 @@ def fig_b():
     lab = [pill(140, 72, 'メインエントランス', 'n', 13.5), pill(24, 594, 'サブエントランス', 'n', 13.5)]
     lab.append(pill(258, 474, '観客席扉⑧', 'g', 13.5, '保護者・関係者'))
     o.append('<polyline class="rt g" points="254,458 236,442 214,438" marker-end="url(#ah-g)"/>')
-    lab.append(pill(158, 520, '選手・引率者は', 'p', 13.5, 'ここから B1 へ'))
+    lab.append(pill(158, 532, '選手・引率者は', 'p', 13.5, 'ここから B1 へ'))
+    o.append('<polyline class="rt p" points="158,510 158,488" marker-end="url(#ah-p)"/>')
     o.append(num(200, 438, '8', 10))
     title = ('協生館1Fの略図。上にメインエントランス、左下にサブエントランス。'
              '保護者・関係者はプールの上にある観客席へ、観客席扉8から入る。'
