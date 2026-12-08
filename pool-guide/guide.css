@@ -300,40 +300,12 @@
 .pg-fig .ah.p { fill: var(--pl-p); } .pg-fig .ah.g { fill: var(--pl-g); } .pg-fig .ah.c { fill: var(--pl-c); }
 
 /* ---------- けが・体調不良のとき ---------- */
+.sos-lead { margin: 0 0 10px; font-weight: 700; font-size: 1.125rem; color: var(--red); }
 .sos-steps { margin: 0 0 14px; padding-left: 1.4em; }
 .sos-steps li { margin: 4px 0; }
 .sos-steps li::marker { font-weight: 700; color: var(--red); }
 #sos .hotlines { margin-bottom: 10px; }
 #sos .hotlines strong { font-size: 1rem; }
-
-/* ---------- 運営・施設の方へ（たたんでおく） ---------- */
-.fold { border-top: 1px solid var(--line); }
-.fold:last-of-type { border-bottom: 1px solid var(--line); }
-.fold summary {
-  list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
-  padding: 14px 0; font-weight: 700;
-}
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary::after {
-  content: ''; width: 9px; height: 9px; margin-top: -4px;
-  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
-  transform: rotate(45deg); transition: transform .2s;
-}
-.fold[open] summary::after { transform: rotate(-135deg); margin-top: 6px; }
-.fold > .spec, .fold > .pg-roles, .fold > .steps { margin: 0 0 18px; }
-.pg-steps > li { padding-bottom: 14px; }
-.pg-steps > li:last-child { padding-bottom: 0; }
-.pg-steps > li > p { margin: 0; padding-top: 1px; }
-.pg-steps b { font-weight: 700; margin-right: 8px; }
-.pg-spec > div { grid-template-columns: 6em 1fr; }
-.pg-spec dt { font-size: .9375rem; }
-.pg-roles { border-top: 1px solid var(--line); }
-.pg-roles > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.pg-roles dt { font-weight: 700; font-size: .9375rem; color: var(--navy); }
-.pg-roles dd { margin: 0; }
-.pg-roles dd small { display: block; color: var(--muted); }
-.pg-roles a { color: var(--navy); font-weight: 700; }
 
 /* ---------- フッター ---------- */
 .pg-footer p { margin: 0 0 12px; }
@@ -385,13 +357,12 @@
   .pillar-head em { color: var(--red); }
   .pillar-body { color: #000; }
   .who, .who-lead { display: none; }
-  #family, #team { break-before: page; }
   .pg-flow > li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   .fig-scroll { overflow: visible; }
   .fig-scroll svg, .fig-scroll svg.wide { min-width: 0; }
   .fig-pair { grid-template-columns: 1fr 1.4fr; gap: 12px; align-items: start; }
-  .pg-fig, .pg-flow > li, .dos > div, .hotlines li, .pg-roles > div, .spec > div, .steps > li { break-inside: avoid; }
+  .pg-fig, .pg-flow > li, .dos > div, .hotlines li, .sos-steps { break-inside: avoid; }
   .fig-scroll svg.iso { max-height: 105mm; }
   .fig-box svg { max-height: 120mm; }
   .pg-fig { margin-top: 8px; }
@@ -399,9 +370,6 @@
   .pillar-no { left: 12px; top: 10px; width: 28px; height: 28px; }
   .pillar-head { font-size: 14pt; }
 
-  .fold summary { padding: 8px 0 4px; }
-  .fold summary::after { display: none; }
-  .steps > li::before { background: none !important; color: #000 !important; border: 1.5px solid #000; }
   .hot-primary { background: none !important; color: #000; border: 2px solid var(--red) !important; }
   .hot-primary .hot-label { color: #000 !important; }
   .hot-primary .hot-num a { color: var(--red) !important; font-size: 1.5rem; }
